@@ -23,6 +23,8 @@ export function createFirebaseServices(settings: FirebaseSettings, useEmulator: 
   const app = initializeApp(settings);
   const auth = getAuth(app);
   const db = initializeFirestore(app, {
+    // Optional fields that are not set are left out instead of being rejected.
+    ignoreUndefinedProperties: true,
     localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
   });
 

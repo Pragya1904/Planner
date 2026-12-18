@@ -26,7 +26,11 @@ describe('createRegistry', () => {
   });
 
   it('accepts features with nothing to add', () => {
-    expect(createRegistry([{ id: 'a', order: 1 }])).toEqual({ pages: [], widgets: [] });
+    expect(createRegistry([{ id: 'a', order: 1 }])).toEqual({
+      pages: [],
+      widgets: [],
+      quickAdds: [],
+    });
   });
 
   it.each([
