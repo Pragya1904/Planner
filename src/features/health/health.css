@@ -109,3 +109,43 @@
 .history__fill--met {
   background: #5f9a78;
 }
+
+.meals__questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+
+.meals__questions fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--sand);
+  border-radius: 0.75rem;
+}
+
+.meals__questions label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.meals__questions input {
+  accent-color: var(--terracotta);
+}
+
+.meals__limit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.health .plain-list small {
+  display: block;
+  opacity: 0.75;
+}

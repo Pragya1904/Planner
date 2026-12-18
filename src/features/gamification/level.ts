@@ -1,7 +1,11 @@
 import type { ActivityDay } from '@core/activity/activity';
 
+/** Some entries can be negative, such as outside food, but a day never counts below zero. */
 export const dayXp = (day: ActivityDay): number =>
-  Object.values(day.entries).reduce((sum, value) => sum + value, 0);
+  Math.max(
+    0,
+    Object.values(day.entries).reduce((sum, value) => sum + value, 0),
+  );
 
 export const totalXp = (days: ActivityDay[]): number =>
   days.reduce((sum, day) => sum + dayXp(day), 0);

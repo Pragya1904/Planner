@@ -38,7 +38,11 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
 
   await page.getByRole('link', { name: 'Health' }).click();
   await page.getByLabel('What did you have?').fill('Porridge with berries');
+  for (const group of ['Protein?', 'Fibre?', 'Carbs?'])
+    await page.getByRole('group', { name: group }).getByLabel('Yes').check();
+  await page.getByRole('group', { name: 'Where from?' }).getByLabel('Home cooked').check();
   await page.getByRole('button', { name: 'Log meal' }).click();
+  await expect(page.getByText('+20 XP')).toBeVisible();
   await noOverflow(page);
 
   await page.reload();
