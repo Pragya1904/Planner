@@ -4,6 +4,7 @@ import { useCollection } from '@core/data/DataContext';
 import { useToday } from '@core/dates/useNow';
 import { dayXp, levelOf, stageOf, totalXp } from './level';
 import { Tree } from './Tree';
+import { TrophyToast } from './TrophyToast';
 import './gamification.css';
 
 export default function ForestCard() {
@@ -24,6 +25,7 @@ export default function ForestCard() {
 
   return (
     <div className="forest">
+      <TrophyToast />
       <h2>Forest</h2>
       <p className="muted">
         Level {level}, {stageOf(level)}

@@ -39,3 +39,9 @@ export const SproutIcon = () => (
     <path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6Zm0 0c0-3 2.5-5 6-5 0 3.500-2.500 5-6 5ZM7 21h10" />
   </Icon>
 );
+
+export const TrophyIcon = () => (
+  <Icon>
+    <path d="M8 4h8v5a4 4 0 0 1-8 0Zm0 1H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 3v4m-4 3h8" />
+  </Icon>
+);
