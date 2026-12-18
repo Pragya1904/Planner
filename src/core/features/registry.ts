@@ -10,7 +10,15 @@ export interface Page {
 export interface Widget {
   id: string;
   order: number;
+  /** A banner spans the whole width without a card around it; wide cards take two columns. */
+  size?: 'banner' | 'wide';
   component: ComponentType;
+}
+
+export interface QuickAddForm {
+  id: string;
+  label: string;
+  component: ComponentType<{ onDone: () => void }>;
 }
 
 /** Everything a feature contributes to the app. */
@@ -19,11 +27,13 @@ export interface FeatureModule {
   order: number;
   pages?: Page[];
   widgets?: Widget[];
+  quickAdds?: QuickAddForm[];
 }
 
 export interface FeatureRegistry {
   pages: Page[];
   widgets: Widget[];
+  quickAdds: QuickAddForm[];
 }
 
 function assertUnique(kind: string, values: string[]): void {
@@ -38,6 +48,8 @@ export function createRegistry(features: FeatureModule[]): FeatureRegistry {
     .flatMap((feature) => feature.widgets ?? [])
     .sort((a, b) => a.order - b.order);
 
+  const quickAdds = ordered.flatMap((feature) => feature.quickAdds ?? []);
+
   assertUnique(
     'feature id',
     features.map((feature) => feature.id),
@@ -51,5 +63,5 @@ export function createRegistry(features: FeatureModule[]): FeatureRegistry {
     widgets.map((widget) => widget.id),
   );
 
-  return { pages, widgets };
+  return { pages, widgets, quickAdds };
 }
