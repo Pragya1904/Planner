@@ -38,7 +38,7 @@ export function WeekGrid({ days, items, today, now, onAdd, onOpen }: Props) {
           gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(${days.length > 1 ? '6rem' : '0px'}, 1fr))`,
         }}
       >
-        <span />
+        <span className="week__corner" />
         {days.map((day) => (
           <h2
             key={day}
@@ -50,7 +50,7 @@ export function WeekGrid({ days, items, today, now, onAdd, onOpen }: Props) {
           </h2>
         ))}
 
-        <span />
+        <span className="week__corner" />
         {days.map((day) => (
           <ul key={day} className="week__untimed" aria-label={`Any time on ${day}`}>
             {items
