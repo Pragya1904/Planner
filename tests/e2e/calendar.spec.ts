@@ -21,6 +21,8 @@ test('events, timed habits and dated to-dos show on the calendar and timeline', 
   await page.getByRole('button', { name: 'Add to-do' }).click();
 
   await page.getByRole('link', { name: 'Calendar' }).click();
+  // Today has its own "Add event" button, so wait until the Calendar page has replaced it.
+  await expect(page.getByRole('button', { name: 'Calendars' })).toBeVisible();
   await page.getByRole('button', { name: 'Add event' }).click();
   await dialog.getByLabel('Title').fill('Team stand-up');
   await dialog.getByLabel('Starts').fill('09:30');
