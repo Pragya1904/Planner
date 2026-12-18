@@ -9,6 +9,7 @@ it('puts every dashboard feature on Today, scenery first', () => {
     'todos',
     'forest',
     'consistency',
+    'sleep',
   ]);
   expect(registry.quickAdds.map((option) => option.id)).toEqual(['habit', 'todo']);
 });

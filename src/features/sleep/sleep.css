@@ -1,0 +1,96 @@
+.slot:has(.sleep) {
+  background: linear-gradient(#25245a, #4a478c);
+  color: #fffdfb;
+}
+
+.sleep {
+  text-align: center;
+}
+
+.sleep h2 {
+  text-align: left;
+}
+
+.sleep__message {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.dial {
+  display: block;
+  width: min(16rem, 100%);
+  margin: 0 auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.dial path {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.dial__track {
+  stroke: rgb(255 255 255 / 18%);
+}
+
+.dial__value {
+  stroke: #d6cbef;
+}
+
+.dial__moon {
+  fill: #f4f1ff;
+  filter: drop-shadow(0 0 6px rgb(244 241 255 / 80%));
+}
+
+.dial__slider {
+  width: 80%;
+  accent-color: #d6cbef;
+  border: 0;
+  background: transparent;
+}
+
+.sleep__hours {
+  margin: 0;
+  font:
+    2.25rem 'Instrument Serif',
+    Georgia,
+    serif;
+}
+
+.sleep__week {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sleep__week li {
+  display: flex;
+  align-items: flex-end;
+  width: 0.9rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+
+.sleep__week li > span:first-child {
+  width: 100%;
+  border-radius: 999px;
+  background: #f6cdba;
+}
+
+.sleep__target {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.sleep__target input {
+  width: 4.5rem;
+  color: var(--ink);
+}
