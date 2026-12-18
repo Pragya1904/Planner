@@ -12,7 +12,9 @@
 | Meal XP: every answer combination, limit of 1 to 3, delete, earlier dates, old meals, day never below 0 | Pass (unit) |
 | Steps card at most 10% of the screen (laptop 2.0%, iPad 4.0%, phone 7.4%) | Pass |
 | Saved data survives a reload; no sideways scrolling; earlier journeys | End to end (GitHub Actions) |
-| Owner tries it on the live site | Pending |
+| Owner tries it on the live site | Pass |
+
+M3, including meal XP, is tagged `v0.4.0`.
 
 ## Found and fixed during testing
 - On phones the navigation, now five links, stretched the page wider than the screen. The links are now
