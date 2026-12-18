@@ -1,0 +1,8 @@
+{
+  "name": "planner-firebase-tools",
+  "private": true,
+  "description": "The Firebase CLI used by CI, locked with its own lockfile so that new releases of it or of its dependencies cannot break a build.",
+  "devDependencies": {
+    "firebase-tools": "16.0.1"
+  }
+}
