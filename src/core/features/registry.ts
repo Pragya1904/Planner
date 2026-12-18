@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 export interface Page {
   path: string;
   label: string;
-  icon: string;
+  icon: ComponentType;
   component: ComponentType;
 }
 

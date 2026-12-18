@@ -6,6 +6,8 @@ export interface ProgressItem {
   label: string;
   colour: string;
   done: boolean;
+  /** Current run of completed repeats. */
+  streak?: number;
 }
 
 const listeners = new Set<() => void>();

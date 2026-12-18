@@ -1,0 +1,102 @@
+.slot:has(.glass) {
+  background: linear-gradient(#fffdfb, #e3eef8);
+}
+
+.glass {
+  display: block;
+  width: min(14rem, 100%);
+  margin: 0 auto 0.75rem;
+}
+
+.glass__water {
+  transition: transform 0.9s ease;
+}
+
+.glass__wave {
+  animation: wave 4s linear infinite;
+}
+
+.glass__stream {
+  fill: none;
+  stroke: #8dbde4;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 200;
+  opacity: 0;
+  animation: stream 1.4s ease forwards;
+}
+
+.glass__jug {
+  transform-origin: 122px 32px;
+  opacity: 0;
+  animation: tip 1.4s ease forwards;
+}
+
+.water-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+button.pour {
+  flex: 1;
+  background: #3f6f9f;
+  border-color: #3f6f9f;
+  color: #fff;
+  padding: 0.7rem 1rem;
+}
+
+.water-target {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.water-target input {
+  width: 4rem;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes stream {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 1;
+  }
+
+  35%,
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+}
+
+@keyframes tip {
+  0% {
+    transform: rotate(0);
+    opacity: 0;
+  }
+
+  20%,
+  75% {
+    transform: rotate(-22deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(0);
+    opacity: 0;
+  }
+}

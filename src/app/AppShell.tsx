@@ -31,7 +31,9 @@ export function AppShell({ footer }: { footer?: ReactNode }) {
         <nav aria-label="Main">
           {pages.map((page) => (
             <NavLink key={page.path} to={page.path} end className="nav-link" title={page.label}>
-              <span aria-hidden="true">{page.icon}</span>
+              <span className="nav-link__icon">
+                <page.icon />
+              </span>
               <span className="nav-link__label">{page.label}</span>
             </NavLink>
           ))}
