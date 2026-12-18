@@ -37,6 +37,13 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
   await noOverflow(page);
 
   await page.getByRole('link', { name: 'Health' }).click();
+  // Date, time and meal line up, in Safari's engine (iPad) as well as Chrome's.
+  const fields = page.locator('form.form .row input, form.form .row select');
+  await expect(fields).toHaveCount(3);
+  const heights = await fields.evaluateAll((all) =>
+    all.map((field) => Math.round(field.getBoundingClientRect().height)),
+  );
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
   await page.getByLabel('What did you have?').fill('Porridge with berries');
   for (const group of ['Protein?', 'Fibre?', 'Carbs?'])
     await page.getByRole('group', { name: group }).getByLabel('Yes').check();
