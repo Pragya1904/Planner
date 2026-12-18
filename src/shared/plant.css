@@ -1,0 +1,28 @@
+.plant__stem {
+  fill: none;
+  stroke: #4f7d55;
+  stroke-width: 2.5;
+}
+
+.plant__leaf {
+  fill: #5f9069;
+}
+
+.plant__head {
+  fill: var(--deep);
+  transform-origin: 20px 24px;
+}
+
+.plant__centre {
+  fill: #ffd97a;
+}
+
+.plant--bloom .plant__head {
+  animation: plant-bloom 0.9s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes plant-bloom {
+  from {
+    transform: scale(0.1) rotate(-90deg);
+  }
+}

@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { useCollection } from '@core/data/DataContext';
 import { useToday } from '@core/dates/useNow';
 import { clamp, DEFAULT_TARGET, MAX_GLASSES, type WaterDay, type WaterSettings } from './water';
+import { Glass } from './Glass';
+import './water.css';
 
 export default function WaterCard() {
   const days = useCollection<WaterDay>('waterDays');
   const settings = useCollection<WaterSettings>('waterSettings');
   const today = useToday();
+  const [pours, setPours] = useState(0);
 
   if (days.status === 'failed' || settings.status === 'failed') {
     return (
@@ -36,27 +40,18 @@ export default function WaterCard() {
       <p aria-live="polite">
         <strong>{glasses}</strong> of {target} glasses{level >= 1 && ' 🎉'}
       </p>
-      <svg className="glass" viewBox="0 0 100 130" aria-hidden="true">
-        <clipPath id="glass-shape">
-          <path d="M12 6 H88 L78 124 H22 Z" />
-        </clipPath>
-        <g clipPath="url(#glass-shape)">
-          <rect
-            className="glass__water"
-            x="0"
-            y="6"
-            width="100"
-            height="118"
-            style={{ transform: `scaleY(${level})` }}
-          />
-        </g>
-        <path className="glass__outline" d="M12 6 H88 L78 124 H22 Z" />
-      </svg>
-      <div className="row row--centre">
-        <button onClick={() => drink(glasses - 1)} disabled={glasses === 0}>
+      <Glass level={level} pours={pours} />
+      <div className="water-actions">
+        <button className="round" onClick={() => drink(glasses - 1)} disabled={glasses === 0}>
           − <span className="visually-hidden">Remove a glass</span>
         </button>
-        <button className="primary" onClick={() => drink(glasses + 1)}>
+        <button
+          className="pour"
+          onClick={() => {
+            setPours(pours + 1);
+            drink(glasses + 1);
+          }}
+        >
           + Pour a glass
         </button>
       </div>

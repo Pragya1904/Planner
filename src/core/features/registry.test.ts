@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRegistry } from './registry';
 
 const Empty = () => null;
-const page = (path: string) => ({ path, label: path, icon: '*', component: Empty });
+const page = (path: string) => ({ path, label: path, icon: Empty, component: Empty });
 
 describe('createRegistry', () => {
   it('orders pages by feature and widgets by their own order', () => {

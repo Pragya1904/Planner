@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { Plant } from '@shared/Plant';
 import type { Entry, Habit } from '../domain/habit';
 import type { Streak } from '../domain/streak';
 
@@ -14,6 +15,8 @@ interface Props {
 export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) {
   const amount = entry?.amount ?? 0;
   const done = entry?.done ?? false;
+  const measured = habit.kind !== 'tick';
+  const level = measured ? Math.min(1, amount / habit.target) : 0;
   const [celebrate, setCelebrate] = useState(false);
 
   const log = (next: number) => {
@@ -31,48 +34,64 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
       ]
         .filter(Boolean)
         .join(' ')}
+      style={{ '--level': level } as CSSProperties}
     >
+      {measured && <span className="tile__liquid" aria-hidden="true" />}
       <div className="tile__top">
-        <span className="tile__emoji" aria-hidden="true">
-          {habit.emoji}
-        </span>
-        <button type="button" className="tile__edit" onClick={onEdit}>
-          <span aria-hidden="true">⋯</span>
-          <span className="visually-hidden">Edit {habit.title}</span>
-        </button>
-      </div>
-      <strong className="tile__title">{habit.title}</strong>
-      <span className="tile__note">{note}</span>
-      <span className="tile__note">
-        🔥 {streak.length} {streak.unit} streak
-      </span>
-      {habit.kind === 'tick' ? (
-        <label className="tile__tick">
-          <input type="checkbox" checked={done} onChange={() => log(done ? 0 : 1)} />
-          <span>{done ? 'Done' : 'Mark done'}</span>
-          <span className="visually-hidden">: {habit.title}</span>
-        </label>
-      ) : (
-        <div className="tile__amount">
+        <span className="tile__ring">
           <input
-            type="number"
-            min={0}
-            value={amount}
-            aria-label={`${habit.title} amount`}
-            onChange={(e) => log(Number(e.target.value) || 0)}
+            type="checkbox"
+            className="tile__check"
+            checked={done}
+            aria-label={`${habit.title} done`}
+            onChange={() => log(done ? 0 : habit.target)}
           />
-          <span>
-            / {habit.target} {habit.unit}
+          <span className="tile__emoji" aria-hidden="true">
+            {habit.emoji}
           </span>
+        </span>
+        <span
+          className="tile__streak"
+          title={`${streak.length} ${streak.unit} streak`}
+          aria-label={`${streak.length} ${streak.unit} streak`}
+        >
+          🔥 {streak.length}
+          {streak.unit === 'week' && 'w'}
+        </span>
+        {measured && (
           <button
             type="button"
+            className="tile__add"
             aria-label={`Add one to ${habit.title}`}
             onClick={() => log(amount + 1)}
           >
             +
           </button>
-        </div>
-      )}
+        )}
+      </div>
+      <button type="button" className="tile__edit" onClick={onEdit}>
+        <span aria-hidden="true">⋯</span>
+        <span className="visually-hidden">Edit {habit.title}</span>
+      </button>
+      <div className="tile__text">
+        <strong>{habit.title}</strong>
+        {measured ? (
+          <span className="tile__note">
+            <input
+              type="number"
+              min={0}
+              value={amount}
+              aria-label={`${habit.title} amount`}
+              onChange={(e) => log(Number(e.target.value) || 0)}
+            />
+            / {habit.target} {habit.unit}
+          </span>
+        ) : (
+          <span className="tile__note">{done ? 'Done' : 'Not yet'}</span>
+        )}
+        {note && <span className="tile__note">{note}</span>}
+      </div>
+      <Plant seed={habit.id} colour={habit.colour} bloomed={done} className="tile__plant" />
     </li>
   );
 }

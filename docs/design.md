@@ -23,6 +23,7 @@ A new habit gets one at random, choosing among the least used so colours stay va
 - Blush: `#F4CAD6`
 
 ## Style
-- Serif headings, clean sans-serif body text, rounded cards, soft shadows, generous spacing.
+- Instrument Serif headings and Inter body text (both bundled, open licence), rounded cards, soft shadows, generous spacing.
 - Flat illustrated scenery; gentle motion that respects reduced-motion settings.
 - Text on any colour must meet WCAG AA contrast; accent-coloured text uses the darker `#8F5232`.
+- Flowers and check circles use a deeper shade of each habit colour so they stand out.

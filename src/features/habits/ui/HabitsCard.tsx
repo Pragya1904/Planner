@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { publishProgress } from '@core/progress/progressStore';
 import { Dialog } from '@shared/Dialog';
+import { PlusIcon, SproutIcon } from '@shared/icons';
 import type { Habit } from '../domain/habit';
 import { isFinished } from '../domain/repeat';
 import { streakOf } from '../domain/streak';
@@ -26,12 +27,17 @@ export default function HabitsCard() {
   const later = running.filter((habit) => !due.includes(habit));
   const doneCount = due.filter((habit) => todayLog.entries[habit.id]?.done).length;
 
+  const streaks = new Map(
+    running.map((habit) => [habit.id, streakOf(habit, doneDays(days, habit.id), today)]),
+  );
+
   const progress = JSON.stringify(
     due.map((habit) => ({
       id: habit.id,
       label: habit.title,
       colour: habit.colour,
       done: todayLog.entries[habit.id]?.done ?? false,
+      streak: streaks.get(habit.id)?.length ?? 0,
     })),
   );
   useEffect(() => publishProgress(JSON.parse(progress)), [progress]);
@@ -74,8 +80,19 @@ export default function HabitsCard() {
             {doneCount} of {due.length} done
           </p>
         </div>
-        <button className="primary" onClick={() => setEditing('new')}>
-          Add habit
+        <div className="garden-track" aria-hidden="true">
+          {due.map((habit) => (
+            <span
+              key={habit.id}
+              className={`garden-track__bud colour-${habit.colour}`}
+              data-done={todayLog.entries[habit.id]?.done ?? false}
+            >
+              ✿
+            </span>
+          ))}
+        </div>
+        <button className="round" aria-label="Add habit" onClick={() => setEditing('new')}>
+          <PlusIcon />
         </button>
       </div>
       {active.length === 0 && <p>Plant your first habit and it will grow a flower above.</p>}
@@ -86,11 +103,17 @@ export default function HabitsCard() {
             habit={habit}
             entry={todayLog.entries[habit.id]}
             note={describeHabit(habit, days, today)}
-            streak={streakOf(habit, doneDays(days, habit.id), today)}
+            streak={streaks.get(habit.id)!}
             onLog={(amount) => log(habit, amount)}
             onEdit={() => setEditing(habit)}
           />
         ))}
+        <li>
+          <button type="button" className="tile tile--new" onClick={() => setEditing('new')}>
+            <SproutIcon />
+            Plant another
+          </button>
+        </li>
       </ul>
       {others('Not scheduled today', later)}
       {others('Completed', finished)}
