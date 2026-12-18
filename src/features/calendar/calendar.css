@@ -296,3 +296,14 @@ label.block input {
   font-size: 0.7rem;
   white-space: nowrap;
 }
+
+/* In a narrow column a short block has room for its title alone; its position shows the time. */
+.week__slot {
+  container-type: inline-size;
+}
+
+@container (max-width: 11rem) {
+  .block--short small {
+    display: none;
+  }
+}
