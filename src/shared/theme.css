@@ -1,0 +1,164 @@
+/* Palette: see docs/design.md */
+:root {
+  --cream: #fbf5f2;
+  --card: #fffdfb;
+  --ink: #3b2a24;
+  --terracotta: #b5714a;
+  --terracotta-text: #8f5232;
+  --berry: #c4526f;
+  --meadow: #7fae7a;
+  --night: #35336b;
+  --sand: #ebd9c3;
+
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--sand);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0.5rem 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta-text);
+  outline-offset: 2px;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  min-height: 100dvh;
+}
+
+.shell--collapsed {
+  grid-template-columns: 4.5rem 1fr;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border-right: 1px solid var(--sand);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar__toggle {
+  align-self: flex-end;
+}
+
+.nav-link {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--sand);
+}
+
+.shell--collapsed .nav-link__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.content {
+  padding: 1.5rem 2rem;
+  min-width: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.panel {
+  background: var(--card);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 12px rgb(59 42 36 / 8%);
+}
+
+.screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  text-align: center;
+}
+
+.screen .panel {
+  max-width: 26rem;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Phones: the sidebar becomes a top bar. */
+@media (max-width: 640px) {
+  .shell,
+  .shell--collapsed {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+  }
+
+  .sidebar__toggle {
+    display: none;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}

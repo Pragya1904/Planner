@@ -1,0 +1,48 @@
+import { useState, type ReactNode } from 'react';
+import { NavLink, Route, Routes } from 'react-router';
+import { useRegistry } from '@core/features/RegistryContext';
+
+const STORAGE_KEY = 'planner.sidebarCollapsed';
+
+export function AppShell({ footer }: { footer?: ReactNode }) {
+  const { pages } = useRegistry();
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(STORAGE_KEY) === 'true');
+
+  const toggle = () => {
+    localStorage.setItem(STORAGE_KEY, String(!collapsed));
+    setCollapsed(!collapsed);
+  };
+
+  return (
+    <div className={collapsed ? 'shell shell--collapsed' : 'shell'}>
+      <aside className="sidebar">
+        <button
+          type="button"
+          className="sidebar__toggle"
+          aria-expanded={!collapsed}
+          onClick={toggle}
+        >
+          <span aria-hidden="true">{collapsed ? '»' : '«'}</span>
+          <span className="visually-hidden">Toggle sidebar</span>
+        </button>
+        <nav aria-label="Main">
+          {pages.map((page) => (
+            <NavLink key={page.path} to={page.path} end className="nav-link" title={page.label}>
+              <span aria-hidden="true">{page.icon}</span>
+              <span className="nav-link__label">{page.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        {footer}
+      </aside>
+      <main className="content">
+        <Routes>
+          {pages.map(({ path, component: PageComponent }) => (
+            <Route key={path} path={path} element={<PageComponent />} />
+          ))}
+          <Route path="*" element={<h1>Page not found</h1>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
