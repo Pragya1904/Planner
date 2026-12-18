@@ -23,7 +23,7 @@ Every milestone also delivers the dashboard card for its features.
 | F02 | App shell: collapsible sidebar, routing, Settings | M0 |
 | F03 | Dashboard (Today): responsive card grid that features plug into, greeting | M1 |
 | F04 | Animated scenery by time of day, a flower per habit, check-off celebrations | M1 |
-| F05 | Habits: add, edit and remove any number; title and emoji chosen by you; colour picked at random from the [project palette](design.md); count or time target | M1 |
+| F05 | Habits: add, edit and remove any number; title and emoji chosen by you; colour picked at random from the [project palette](design.md); count or time target; customisable repeat, time of day and number of repeats | M1 |
 | F06 | A streak per habit, added and removed with it | M1 |
 | F07 | Water tracker with animated glass and daily target | M1 |
 | F08 | To-dos | M1 |
