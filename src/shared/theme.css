@@ -185,6 +185,10 @@ button {
   grid-column: span 2;
 }
 
+.slot--tall {
+  grid-row: span 2;
+}
+
 .slot:not(.slot--banner),
 .panel {
   background: var(--card);
@@ -214,6 +218,10 @@ button {
 
   .slot--wide {
     grid-column: auto;
+  }
+
+  .slot--tall {
+    grid-row: auto;
   }
 }
 
