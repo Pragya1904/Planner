@@ -3,6 +3,7 @@ import { XP } from '@core/activity/activity';
 import { Plant } from '@shared/Plant';
 import type { Entry, Habit } from '../domain/habit';
 import type { Streak } from '../domain/streak';
+import { useTimer } from './useTimer';
 
 interface Props {
   habit: Habit;
@@ -25,6 +26,8 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
     onLog(next);
   };
 
+  const timer = useTimer(habit.id, amount, log);
+
   return (
     <li
       className={[
@@ -45,7 +48,10 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
             className="tile__check"
             checked={done}
             aria-label={`${habit.title} done`}
-            onChange={() => log(done ? 0 : habit.target)}
+            onChange={() => {
+              timer.stop();
+              log(done ? 0 : habit.target);
+            }}
           />
           <span className="tile__emoji" aria-hidden="true">
             {habit.emoji}
@@ -59,7 +65,7 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
           🔥 {streak.length}
           {streak.unit === 'week' && 'w'}
         </span>
-        {measured && (
+        {habit.kind === 'count' && (
           <button
             type="button"
             className="tile__add"
@@ -67,6 +73,16 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
             onClick={() => log(amount + 1)}
           >
             +
+          </button>
+        )}
+        {habit.kind === 'minutes' && (
+          <button
+            type="button"
+            className="tile__add"
+            aria-label={`${timer.running ? 'Pause' : 'Start'} timer for ${habit.title}`}
+            onClick={timer.running ? timer.stop : timer.start}
+          >
+            {timer.running ? '⏸' : '▶'}
           </button>
         )}
       </div>
@@ -83,13 +99,17 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
               min={0}
               value={amount}
               aria-label={`${habit.title} amount`}
-              onChange={(e) => log(Number(e.target.value) || 0)}
+              onChange={(e) => {
+                timer.stop();
+                log(Number(e.target.value) || 0);
+              }}
             />
             / {habit.target} {habit.unit}
           </span>
         ) : (
           <span className="tile__note">{done ? 'Done' : 'Not yet'}</span>
         )}
+        {timer.running && <span className="tile__note">⏱ {timer.label}</span>}
         {note && <span className="tile__note">{note}</span>}
       </div>
       {celebrate && done && (
