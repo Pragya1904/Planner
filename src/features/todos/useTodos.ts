@@ -2,7 +2,7 @@ import { XP } from '@core/activity/activity';
 import { useRecordActivity } from '@core/activity/useRecordActivity';
 import { useCollection } from '@core/data/DataContext';
 import { useToday } from '@core/dates/useNow';
-import { createTodo, visibleTodos, type Todo } from './todo';
+import { createTodo, visibleTodos, type Due, type Todo } from './todo';
 
 export function useTodos() {
   const todos = useCollection<Todo>('todos');
@@ -26,8 +26,10 @@ export function useTodos() {
   return {
     status: todos.status,
     retry: todos.retry,
+    all: todos.items,
     visible: visibleTodos(todos.items, today),
-    add: (title: string) => todos.save(createTodo(title, crypto.randomUUID(), Date.now())),
+    add: (title: string, due?: Due) =>
+      todos.save(createTodo(title, crypto.randomUUID(), Date.now(), due)),
     toggle: (todo: Todo) => todos.save({ ...todo, doneOn: todo.doneOn ? undefined : today }),
     remove: (todo: Todo) => todos.remove(todo.id),
   };
