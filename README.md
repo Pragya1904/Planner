@@ -18,6 +18,7 @@ Live: https://pragya1904.github.io/Planner/
 - [M2 plan](docs/milestones/M2-gamification.md) and [test report](docs/milestones/M2-test-report.md)
 - [M3 plan](docs/milestones/M3-wellbeing.md) and [test report](docs/milestones/M3-test-report.md)
 - [M4 plan](docs/milestones/M4-calendar.md) and [test report](docs/milestones/M4-test-report.md)
+- [Calendar sync plan](docs/milestones/M4.1-calendar-sync.md), [test report](docs/milestones/M4.1-test-report.md) and [relay setup](docs/calendar-relay-setup.md)
 
 ## Development
 Node 24 or newer. Copy `.env.example` to `.env.local` and fill it in.
