@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import type { Entry, Habit } from '../domain/habit';
+import type { Streak } from '../domain/streak';
 
 interface Props {
   habit: Habit;
   entry: Entry | undefined;
   note: string;
+  streak: Streak;
   onLog: (amount: number) => void;
   onEdit: () => void;
 }
 
-export function HabitTile({ habit, entry, note, onLog, onEdit }: Props) {
+export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) {
   const amount = entry?.amount ?? 0;
   const done = entry?.done ?? false;
   const [celebrate, setCelebrate] = useState(false);
@@ -41,6 +43,9 @@ export function HabitTile({ habit, entry, note, onLog, onEdit }: Props) {
       </div>
       <strong className="tile__title">{habit.title}</strong>
       <span className="tile__note">{note}</span>
+      <span className="tile__note">
+        🔥 {streak.length} {streak.unit} streak
+      </span>
       {habit.kind === 'tick' ? (
         <label className="tile__tick">
           <input type="checkbox" checked={done} onChange={() => log(done ? 0 : 1)} />
