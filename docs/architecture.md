@@ -34,7 +34,8 @@ Everything sits under users/{uid}/..., one collection per feature. Each document
 version so later changes can migrate. Daily logs are one document per day to save reads.
 
 ## Security
-The Firebase web config is public by design; access is enforced by Firestore rules. Owner-only access
+The Firebase web config is public by design; access is enforced by Firestore rules. It is still kept out
+of Git (`.env.local` locally, repository variables in GitHub Actions) to avoid secret-scanning alerts. Owner-only access
 uses an allowlist document created in the Firebase console, so no email or ID is committed.
 
 ## Testing

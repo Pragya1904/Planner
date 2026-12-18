@@ -4,7 +4,13 @@ Site address: `https://pragya1904.github.io/Planner/`
 
 ## Project
 1. At https://console.firebase.google.com create a project. Google Analytics: off. Plan: Spark (free).
-2. Add a **Web app**. Do not enable Firebase Hosting. Keep the `firebaseConfig` object it shows.
+2. Add a **Web app**. Do not enable Firebase Hosting.
+
+## Getting the config
+1. Click the gear icon beside Project Overview, then **Project settings**, tab **General**.
+2. Scroll to **Your apps**. If there is none, click the web icon `</>`, nickname `Planner`, leave Hosting
+   unticked, and register.
+3. Under **SDK setup and configuration** choose **Config** and copy the `firebaseConfig` object.
 
 ## Authentication
 1. Get started, then Sign-in method: enable **Google** only. Public name: Planner. Pick your support email.

@@ -1,4 +1,4 @@
-# Requirements (v0.3, awaiting approval)
+# Requirements (v0.4, awaiting approval)
 
 Once approved this is frozen. Later changes go through a pull request that edits this file.
 Source: a screen recording of a planner demo, reviewed frame by frame (audio not used).
@@ -23,7 +23,7 @@ Every milestone also delivers the dashboard card for its features.
 | F02 | App shell: collapsible sidebar, routing, Settings | M0 |
 | F03 | Dashboard (Today): responsive card grid that features plug into, greeting | M1 |
 | F04 | Animated scenery by time of day, a flower per habit, check-off celebrations | M1 |
-| F05 | Habits: add, edit and remove any number; title and emoji chosen by you; random colour; count or time target | M1 |
+| F05 | Habits: add, edit and remove any number; title and emoji chosen by you; colour picked at random from the [project palette](design.md); count or time target | M1 |
 | F06 | A streak per habit, added and removed with it | M1 |
 | F07 | Water tracker with animated glass and daily target | M1 |
 | F08 | To-dos | M1 |
@@ -31,7 +31,7 @@ Every milestone also delivers the dashboard card for its features.
 | F10 | XP and levels | M2 |
 | F11 | Growing tree and trophies | M2 |
 | F12 | Consistency grid | M2 |
-| F13 | Health and Nutrition section: daily steps with target and history, manual entry | M3 |
+| F13 | Health and Nutrition section: daily steps with target and history, manual entry; its dashboard card covers at most 10% of the screen | M3 |
 | F14 | Steps sync from the Google Health API, at most 2 syncs a day, only while free | M3 |
 | F15 | Nutrition: a simple meal log | M3 |
 | F16 | Sleep log with animated dial and weekly view | M3 |

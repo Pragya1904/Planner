@@ -9,3 +9,4 @@ Status: M0 Foundation, planning.
 - [Architecture](docs/architecture.md)
 - [M0 plan](docs/milestones/M0-foundation.md)
 - [Firebase setup](docs/firebase-setup.md)
+- [Design and palette](docs/design.md)
