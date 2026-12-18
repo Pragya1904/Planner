@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { secondsLeft, type Session } from './breathing';
+import { pause, resume, secondsLeft, type Session } from './breathing';
 
 /**
  * Times a breathing session from its start time, so a slow or background tab cannot make it drift.
@@ -14,7 +14,7 @@ export function useSession(onComplete: (minutes: number) => void) {
   });
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || session.pausedAt) return;
     const timer = setInterval(() => {
       const time = Date.now();
       setNow(time);
@@ -34,6 +34,13 @@ export function useSession(onComplete: (minutes: number) => void) {
       const startedAt = Date.now();
       setNow(startedAt);
       setSession({ minutes, startedAt });
+    },
+    togglePause: () => {
+      const time = Date.now();
+      setNow(time);
+      setSession(
+        (current) => current && (current.pausedAt ? resume(current, time) : pause(current, time)),
+      );
     },
     stop: () => setSession(null),
   };

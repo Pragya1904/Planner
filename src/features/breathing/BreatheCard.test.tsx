@@ -45,6 +45,19 @@ describe('breathing', () => {
     expect(await stored('activity')).toMatchObject([{ entries: { breathing: 5 } }]);
   });
 
+  it('does not count paused time', async () => {
+    await begin();
+
+    await wait(30);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+    await wait(600);
+    expect(screen.getByRole('timer').textContent).toBe('2:30');
+    fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
+    await wait(10);
+
+    expect(screen.getByRole('timer').textContent).toBe('2:20');
+  });
+
   it('forgets a session that is stopped', async () => {
     const stored = await begin();
 

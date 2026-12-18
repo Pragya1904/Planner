@@ -12,7 +12,7 @@ export default function BreatheCard() {
   const [minutes, setMinutes] = useState(LENGTHS[0]!);
   const sessions = breathing.entry?.sessions ?? 0;
   const ready = breathing.status === 'ready';
-  const { session, now, start, stop } = useSession((done) =>
+  const { session, now, start, togglePause, stop } = useSession((done) =>
     breathing.update({
       sessions: sessions + 1,
       minutes: (breathing.entry?.minutes ?? 0) + done,
@@ -36,7 +36,7 @@ export default function BreatheCard() {
     );
   }
 
-  const phase = session ? breathPhase(session, now) : null;
+  const phase = session && !session.pausedAt ? breathPhase(session, now) : null;
 
   return (
     <div className="breathe">
@@ -45,7 +45,7 @@ export default function BreatheCard() {
         <span aria-live="polite">
           {phase === 'in' && 'Breathe in'}
           {phase === 'out' && 'Breathe out'}
-          {!phase && 'Calm'}
+          {!phase && (session ? 'Paused' : 'Calm')}
         </span>
       </div>
       {session ? (
@@ -53,7 +53,10 @@ export default function BreatheCard() {
           <p className="breathe__clock" role="timer">
             {formatClock(secondsLeft(session, now))}
           </p>
-          <button onClick={stop}>Stop</button>
+          <div className="row row--centre">
+            <button onClick={togglePause}>{session.pausedAt ? 'Resume' : 'Pause'}</button>
+            <button onClick={stop}>Stop</button>
+          </div>
         </>
       ) : (
         <>
