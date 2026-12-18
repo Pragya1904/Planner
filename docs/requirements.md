@@ -1,4 +1,4 @@
-# Requirements (v0.4, awaiting approval)
+# Requirements (v0.5)
 
 Once approved this is frozen. Later changes go through a pull request that edits this file.
 Source: a screen recording of a planner demo, reviewed frame by frame (audio not used).
@@ -31,8 +31,8 @@ Every milestone also delivers the dashboard card for its features.
 | F10 | XP and levels | M2 |
 | F11 | Growing tree and trophies | M2 |
 | F12 | Consistency grid | M2 |
-| F13 | Health and Nutrition section: daily steps with target and history, manual entry; its dashboard card covers at most 10% of the screen | M3 |
-| F14 | Steps sync from the Google Health API, at most 2 syncs a day, only while free | M3 |
+| F13 | Health and Nutrition section: daily steps with a 10,000 target and history, typed in by hand; its dashboard card covers at most 10% of the screen | M3 |
+| F14 | Steps sync from Google Health: removed from scope | - |
 | F15 | Nutrition: a simple meal log | M3 |
 | F16 | Sleep log with animated dial and weekly view | M3 |
 | F17 | Mood and energy check-in, mood history | M3 |
@@ -48,18 +48,6 @@ Every milestone also delivers the dashboard card for its features.
 | F27 | JSON export and import of the user's data | M7 |
 | F28 | Finance: expenses in AUD, category budgets, monthly chart, no-spend days | M8 |
 
-## Steps sync: limits to accept
-- Source: Google Health API. All or most of its scopes are restricted by Google.
-- Free only while the Google Cloud app stays in Testing mode (up to 100 listed test users). Publishing it
-  needs verification and a yearly security assessment, reported as paid, so we will not publish it.
-- In Testing mode, consent is reported to expire after 7 days, so expect to reconnect about weekly.
-- With no server, a sync runs only while the app is open. There is no background sync.
-- Browser access to the API is unconfirmed. M2 starts with a short trial; if it fails or costs money,
-  steps stay manual and we discuss alternatives.
-- Your steps are counted by an Android phone with the Google Health app. It is unconfirmed that the API
-  returns phone-only steps (they may stay in Health Connect, which a web app cannot read). The trial
-  checks this first.
-
 ## Non-functional requirements
 - N01 Cost: zero; stays within Firestore's free daily quotas for one user.
 - N02 Security: database rules deny by default and are tested; no private keys in Git.
@@ -72,7 +60,7 @@ Every milestone also delivers the dashboard card for its features.
 - N09 Latest two versions of Chrome, Safari, Firefox and Edge, including Safari on iPad.
 
 ## Out of scope for v1.0
-Mobile or installable apps, sharing between users, bank or calendar sync, notifications, AI features.
+Mobile or installable apps, sharing between users, bank, calendar or health-app sync, notifications, AI features.
 
 ## Originality
 The reel is inspiration for features only. Name, artwork, text and book covers are our own.

@@ -28,7 +28,7 @@ Features never import each other; they communicate through domain events. Lint e
 - Registry (open/closed): new features plug in without changes to the shell.
 - Observer: habit or goal events feed XP, trophies and balance.
 - Strategy: streak and XP rules.
-- Adapter: isolates the Firebase SDK and the steps provider, so another source can replace Google Health.
+- Adapter: isolates the Firebase SDK.
 
 ## Data
 Everything sits under users/{uid}/..., one collection per feature. Each document carries a schema
