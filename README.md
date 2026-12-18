@@ -3,7 +3,7 @@
 A personal life planner: habits, calendar, journal, goals, library, notes and money in one place.
 Static web app on GitHub Pages with Firebase for sign-in and data.
 
-Status: M2 Gamification complete (v0.3.0). M3 Health and wellbeing in planning.
+Status: M2 Gamification complete (v0.3.0). M3 Health and wellbeing ready to try.
 
 Live: https://pragya1904.github.io/Planner/
 
@@ -16,6 +16,7 @@ Live: https://pragya1904.github.io/Planner/
 
 - [M1 plan](docs/milestones/M1-dashboard.md) and [test report](docs/milestones/M1-test-report.md)
 - [M2 plan](docs/milestones/M2-gamification.md) and [test report](docs/milestones/M2-test-report.md)
+- [M3 plan](docs/milestones/M3-wellbeing.md) and [test report](docs/milestones/M3-test-report.md)
 
 ## Development
 Node 24 or newer. Copy `.env.example` to `.env.local` and fill it in.

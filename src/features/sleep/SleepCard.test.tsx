@@ -1,10 +1,12 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderWithData } from '../../test-utils';
 import { hoursFromPoint, lastWeek, restMessage, roundHours } from './sleep';
 import SleepCard from './SleepCard';
 
 describe('sleep', () => {
+  afterEach(() => vi.useRealTimers());
+
   it('turns the moon position into hours', () => {
     expect(hoursFromPoint(-90, 0)).toBe(0);
     expect(hoursFromPoint(0, -90)).toBe(6);
@@ -42,5 +44,22 @@ describe('sleep', () => {
     await waitFor(async () =>
       expect(await stored('activity')).toMatchObject([{ entries: { sleep: 5 } }]),
     );
+  });
+
+  it('starts a new night at midnight and keeps the earlier one', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 50));
+    const stored = renderWithData(<SleepCard />);
+    const slider = await screen.findByLabelText('Hours slept');
+    fireEvent.change(slider, { target: { value: '7' } });
+
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
+    expect(screen.getByText('Drag the moon')).toBeDefined();
+    fireEvent.change(slider, { target: { value: '8' } });
+
+    expect(await stored('sleepDays')).toMatchObject([
+      { id: '2026-12-31', hours: 7 },
+      { id: '2027-01-01', hours: 8 },
+    ]);
   });
 });

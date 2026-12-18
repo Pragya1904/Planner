@@ -25,5 +25,9 @@ export async function signInAllowed(page: Page, request: APIRequestContext) {
   await expect(page.getByRole('heading', { name: 'Habits' })).toBeVisible();
 }
 
+/** Measured against the device width: a phone widens its layout to fit content that overflows. */
 export const horizontalOverflow = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  page.evaluate(
+    (width) => document.documentElement.scrollWidth - width,
+    page.viewportSize()!.width,
+  );
