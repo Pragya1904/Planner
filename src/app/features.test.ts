@@ -14,5 +14,5 @@ it('puts every dashboard feature on Today, scenery first', () => {
     'forest',
     'consistency',
   ]);
-  expect(registry.quickAdds.map((option) => option.id)).toEqual(['habit', 'todo']);
+  expect(registry.quickAdds.map((option) => option.id)).toEqual(['habit', 'todo', 'event']);
 });

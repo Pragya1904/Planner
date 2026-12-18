@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { AgendaSource } from '../agenda/agenda';
 
 export interface Page {
   path: string;
@@ -31,6 +32,8 @@ export interface FeatureModule {
   quickAdds?: QuickAddForm[];
   /** A small status shown at the foot of the sidebar. */
   sidebar?: ComponentType;
+  /** Timed items for the calendar and day timeline. */
+  agenda?: AgendaSource;
 }
 
 export interface FeatureRegistry {
@@ -38,6 +41,7 @@ export interface FeatureRegistry {
   widgets: Widget[];
   quickAdds: QuickAddForm[];
   sidebar: ComponentType[];
+  agenda: AgendaSource[];
 }
 
 function assertUnique(kind: string, values: string[]): void {
@@ -69,5 +73,7 @@ export function createRegistry(features: FeatureModule[]): FeatureRegistry {
 
   const sidebar = ordered.flatMap((feature) => feature.sidebar ?? []);
 
-  return { pages, widgets, quickAdds, sidebar };
+  const agenda = ordered.flatMap((feature) => feature.agenda ?? []);
+
+  return { pages, widgets, quickAdds, sidebar, agenda };
 }
