@@ -45,8 +45,8 @@ Everything else, including the allowlist itself, is denied to the app.
 ## Send me
 Only the `firebaseConfig` object. It is public by design. Never send a service account key or password.
 
-## GitHub variables (so the live site can connect)
-Repository **Settings**, **Secrets and variables**, **Actions**, **Variables** tab. Add these four with the
+## GitHub secrets (so the live site can connect)
+Repository **Settings**, **Secrets and variables**, **Actions**, **Secrets** tab. Add these four with the
 values from your config, then re-run the latest CI run on `main` (Actions tab):
 `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
 

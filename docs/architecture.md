@@ -36,7 +36,7 @@ version so later changes can migrate. Daily logs are one document per day to sav
 
 ## Security
 The Firebase web config is public by design; access is enforced by Firestore rules. It is still kept out
-of Git (`.env.local` locally, repository variables in GitHub Actions) to avoid secret-scanning alerts. Owner-only access
+of Git (`.env.local` locally, repository secrets in GitHub Actions) to avoid secret-scanning alerts. Owner-only access
 uses an allowlist document created in the Firebase console, so no email or ID is committed.
 
 ## Testing
