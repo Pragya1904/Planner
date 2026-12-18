@@ -1,4 +1,4 @@
-# Requirements (v0.6)
+# Requirements (v0.7)
 
 Once approved this is frozen. Later changes go through a pull request that edits this file.
 Source: a screen recording of a planner demo, reviewed frame by frame (audio not used).
@@ -39,6 +39,7 @@ Every milestone also delivers the dashboard card for its features.
 | F18 | Journal: three good things, free text | M3 |
 | F19 | Breathing timer (1, 3, 5 minutes) | M3 |
 | F20 | Calendar week view with events; day timeline on the dashboard | M4 |
+| F29 | Subscribe to up to 10 outside calendars by iCal link, read only, on free plans ([rules](milestones/M4.1-calendar-sync.md)) | M4.1 |
 | F21 | Goals with progress and sub-steps | M5 |
 | F22 | Life areas and life balance rings | M5 |
 | F23 | Library as an illustrated bookshelf: reading now, finished, want to read, progress, random pick | M6 |
@@ -60,7 +61,7 @@ Every milestone also delivers the dashboard card for its features.
 - N09 Latest two versions of Chrome, Safari, Firefox and Edge, including Safari on iPad.
 
 ## Out of scope for v1.0
-Mobile or installable apps, sharing between users, bank, calendar or health-app sync, notifications, AI features.
+Mobile or installable apps, sharing between users, bank or health-app sync, publishing or writing back to other calendars, notifications, AI features.
 
 ## Originality
 The reel is inspiration for features only. Name, artwork, text and book covers are our own.
