@@ -3,10 +3,22 @@
 A personal life planner: habits, calendar, journal, goals, library, notes and money in one place.
 Static web app on GitHub Pages with Firebase for sign-in and data.
 
-Status: M0 Foundation, planning.
+Status: M0 Foundation, built; awaiting the owner's sign-in check on the live site.
+
+Live: https://pragya1904.github.io/Planner/
 
 - [Requirements](docs/requirements.md)
 - [Architecture](docs/architecture.md)
 - [M0 plan](docs/milestones/M0-foundation.md)
 - [Firebase setup](docs/firebase-setup.md)
 - [Design and palette](docs/design.md)
+- [M0 test report](docs/milestones/M0-test-report.md)
+
+## Development
+Node 24 or newer. Copy `.env.example` to `.env.local` and fill it in.
+
+    npm install
+    npm run dev      # http://localhost:5173/Planner/
+    npm run check    # format, lint, types, unit tests, build
+
+Emulator and end-to-end tests (`test:emulator`, `test:e2e`) need Java and run in GitHub Actions.
