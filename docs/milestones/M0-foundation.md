@@ -21,5 +21,5 @@ CI is green, the site is live, you have signed in on it, and the commit is tagge
 There is no earlier milestone, so this suite becomes the regression baseline.
 
 ## Needed from you
-- An empty public GitHub repository named Planner (no README or licence).
-- A Firebase project on the Spark plan with Google sign-in and Firestore enabled (before step 4).
+- Make the GitHub repository public (GitHub Pages on the free plan needs it).
+- A Firebase project on the Spark plan with Google sign-in and Firestore enabled (before step 4). See [Firebase setup](../firebase-setup.md).
