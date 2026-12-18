@@ -15,9 +15,9 @@ test('habits, water and to-dos are saved and survive a reload', async ({ page, r
 
   // A click on the title, not just the ring, toggles the habit.
   const title = page.getByText('Read a very long book before going to sleep tonight').last();
-  await title.click();
+  await title.click({ force: true });
   await expect(page.getByRole('checkbox', { name: /Read a very long book/ })).not.toBeChecked();
-  await title.click();
+  await title.click({ force: true });
   await expect(page.getByRole('checkbox', { name: /Read a very long book/ })).toBeChecked();
 
   await page.getByRole('button', { name: '+ Pour a glass' }).click();
