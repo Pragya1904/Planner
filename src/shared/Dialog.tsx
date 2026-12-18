@@ -13,7 +13,10 @@ export function Dialog({ title, onClose, children }: Props) {
 
   useEffect(() => {
     const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    // showModal focuses the Close button; typing should go to the first field instead.
+    dialog.querySelector<HTMLElement>('input, select')?.focus();
   }, []);
 
   return (
