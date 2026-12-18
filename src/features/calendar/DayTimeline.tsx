@@ -8,17 +8,22 @@ import { LoadState } from '@shared/LoadState';
 import { EventDialog, type EventTarget } from './EventDialog';
 import { hourLabel } from './format';
 import { hourRange, isTimed, place } from './layout';
+import { useScrollTo } from './useScrollTo';
 import { TimelineCard } from './TimelineCard';
 import './calendar.css';
 
-/** Cards are about this long on the track, so those closer together go on separate rows. */
-const CARD_MINUTES = 180;
+/**
+ * A card covers up to this long on the narrowest track, so items closer together than this go on
+ * separate rows.
+ */
+const CARD_MINUTES = 270;
 
 export default function DayTimeline() {
   const today = useToday();
   const now = useNow();
   const agenda = useAgenda([today]);
   const [target, setTarget] = useState<EventTarget | null>(null);
+  const scroller = useScrollTo(agenda.status);
 
   if (agenda.status !== 'ready') {
     return <LoadState what="Schedule" failed={agenda.status === 'failed'} onRetry={agenda.retry} />;
@@ -31,8 +36,17 @@ export default function DayTimeline() {
   const position = (minutes: number) =>
     Math.min(100, Math.max(0, ((minutes - from * 60) / span) * 100));
 
-  const cards = place(timed, CARD_MINUTES);
-  const rows = Math.max(1, ...cards.map((card) => card.columns));
+  // Late cards are drawn further left to stay on the track, so rows are worked out from there.
+  const latest = to * 60 - CARD_MINUTES;
+  const cards = place(
+    timed.map((item) => ({
+      ...item,
+      start: toTime(Math.min(toMinutes(item.start), latest)),
+      end: undefined,
+    })),
+    CARD_MINUTES,
+  ).map(({ item, column }) => ({ column, item: timed.find((other) => other.id === item.id)! }));
+  const rows = Math.max(1, ...cards.map((card) => card.column + 1));
   const minutesNow = now.getHours() * 60 + now.getMinutes();
   const nextHour = toTime(Math.min(23, now.getHours() + 1) * 60);
   const labels = Array.from(
@@ -55,10 +69,11 @@ export default function DayTimeline() {
       </header>
       {agenda.items.length === 0 && <p>Nothing scheduled. Enjoy the open sky.</p>}
       {untimed.length > 0 && <p>Any time: {untimed.map((item) => item.title).join(', ')}</p>}
-      <div className="timeline__scroll">
+      <div className="timeline__scroll" ref={scroller}>
         <div className="timeline__track" style={{ height: `${3 + rows * 3.5}rem` }}>
           <span
             className="timeline__sun"
+            data-scroll-to
             style={{ left: `${position(minutesNow)}%` }}
             title={`Now ${toTime(minutesNow)}`}
           />
