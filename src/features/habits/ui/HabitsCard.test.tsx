@@ -60,4 +60,15 @@ describe('HabitsCard', () => {
     const [day] = (await stored('habitDays')) as unknown as { entries: object }[];
     expect(Object.keys(day!.entries)).toHaveLength(entries);
   });
+
+  it('copes with many habits, spreading colours evenly', async () => {
+    const stored = setup();
+    for (let index = 1; index <= 12; index += 1) await addHabit(`Habit ${index}`);
+
+    expect(screen.getAllByRole('checkbox')).toHaveLength(12);
+    const habits = (await stored('habits')) as unknown as { colour: string }[];
+    const uses = new Map<string, number>();
+    habits.forEach(({ colour }) => uses.set(colour, (uses.get(colour) ?? 0) + 1));
+    expect([...uses.values()]).toEqual([2, 2, 2, 2, 2, 2]);
+  });
 });

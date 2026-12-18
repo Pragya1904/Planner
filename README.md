@@ -3,7 +3,7 @@
 A personal life planner: habits, calendar, journal, goals, library, notes and money in one place.
 Static web app on GitHub Pages with Firebase for sign-in and data.
 
-Status: M0 complete (v0.1.0). M1 Dashboard in progress.
+Status: M1 Dashboard built (v0.2.0 after the owner tries it). M0 complete (v0.1.0).
 
 Live: https://pragya1904.github.io/Planner/
 
@@ -13,6 +13,8 @@ Live: https://pragya1904.github.io/Planner/
 - [Firebase setup](docs/firebase-setup.md)
 - [Design and palette](docs/design.md)
 - [M0 test report](docs/milestones/M0-test-report.md)
+
+- [M1 plan](docs/milestones/M1-dashboard.md) and [test report](docs/milestones/M1-test-report.md)
 
 ## Development
 Node 24 or newer. Copy `.env.example` to `.env.local` and fill it in.
