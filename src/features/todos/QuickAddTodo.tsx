@@ -8,8 +8,8 @@ export default function QuickAddTodo({ onDone }: { onDone: () => void }) {
   return (
     <TodoForm
       focused
-      onAdd={(title) => {
-        add(title);
+      onAdd={(title, due) => {
+        add(title, due);
         onDone();
       }}
     />
