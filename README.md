@@ -3,7 +3,7 @@
 A personal life planner: habits, calendar, journal, goals, library, notes and money in one place.
 Static web app on GitHub Pages with Firebase for sign-in and data.
 
-Status: M2 Gamification built (v0.3.0 after the owner tries it). M1 Dashboard complete (v0.2.0).
+Status: M2 Gamification complete (v0.3.0). M3 Health and wellbeing in planning.
 
 Live: https://pragya1904.github.io/Planner/
 

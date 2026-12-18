@@ -9,9 +9,9 @@
 | Consistency grid: empty days, year end, leap day | Pass |
 | Timer: whole minutes, pause, reopen, next day, manual edit | Pass |
 | End to end on laptop, iPad and phone sizes, with M0 and M1 journeys | Pass |
-| Owner tries it on the live site | **Pending** |
+| Owner tries it on the live site | Pass |
 
-M2 is tagged `v0.3.0` after the pending check passes.
+M2 is tagged `v0.3.0`.
 
 ## Not covered
 - Backfill has not been run against your real data.
