@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRecordActivity } from '@core/activity/useRecordActivity';
 import { publishProgress } from '@core/progress/progressStore';
 import { Dialog } from '@shared/Dialog';
 import { PlusIcon, SproutIcon } from '@shared/icons';
@@ -6,6 +7,7 @@ import type { Habit } from '../domain/habit';
 import { isFinished } from '../domain/repeat';
 import { streakOf } from '../domain/streak';
 import { doneDays } from '../services/habitService';
+import { historyChanges, todayChange } from '../services/activity';
 import { describeHabit, isDue } from '../services/summary';
 import { HabitForm } from './HabitForm';
 import { HabitTile } from './HabitTile';
@@ -41,6 +43,13 @@ export default function HabitsCard() {
     })),
   );
   useEffect(() => publishProgress(JSON.parse(progress)), [progress]);
+
+  useRecordActivity(
+    today,
+    todayChange(habits, due, todayLog, Math.max(0, ...[...streaks.values()].map((s) => s.length))),
+    historyChanges(habits, days, today),
+    status === 'ready',
+  );
 
   if (status === 'failed') {
     return (
