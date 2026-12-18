@@ -23,6 +23,11 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
   const screen = page.viewportSize()!;
   expect((card!.width * card!.height) / (screen.width * screen.height)).toBeLessThanOrEqual(0.1);
   await noOverflow(page);
+  // Every card gets the same column width or more; none is squeezed into an extra column.
+  const widths = await page
+    .locator('.slot')
+    .evaluateAll((slots) => slots.map((s) => s.clientWidth));
+  expect(Math.min(...widths)).toBeGreaterThanOrEqual(Math.min(250, screen.width - 80));
 
   await page.getByRole('link', { name: 'Journal' }).click();
   await expect(page.getByRole('radio', { name: 'Good' })).toBeChecked();
@@ -37,7 +42,7 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
   await noOverflow(page);
 
   await page.reload();
-  await expect(page.getByText('Porridge with berries')).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Porridge' })).toBeVisible();
   await expect(page.getByLabel('Steps on that day')).toHaveValue('10500');
 
   await page.getByRole('link', { name: 'Journal' }).click();

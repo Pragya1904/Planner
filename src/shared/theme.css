@@ -166,6 +166,11 @@ button {
   min-width: 0;
 }
 
+/* Lets the grid respond to the room it has, which depends on the sidebar as well as the screen. */
+.card-area {
+  container-type: inline-size;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
@@ -215,7 +220,8 @@ button {
   padding: 0.75rem 1rem;
 }
 
-@media (max-width: 800px) {
+/* Too narrow for two columns: a card asking for two would add a squashed one. */
+@container (max-width: 36.99rem) {
   .card-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -17,6 +17,7 @@
 - On phones the navigation, now five links, stretched the page wider than the screen. The links are now
   icons with short labels, and the overflow check compares against the device width so it can see this.
 - Cards were reordered so that laptop rows line up.
+- At iPad width, wide cards added a squashed second column. Cards now span two columns only when two fit.
 
 ## Not covered
 - iPad and phone sizes are emulated, not physical devices.
