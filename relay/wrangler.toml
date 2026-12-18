@@ -1,0 +1,12 @@
+# Cloudflare Worker that fetches calendar files for the planner. Deploy with scripts/deploy_relay.py.
+name = "planner-calendar-relay"
+main = "worker.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://pragya1904.github.io,http://localhost:5173"
+
+# No request logs: calendar links are private.
+[observability]
+enabled = false

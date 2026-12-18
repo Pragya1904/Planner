@@ -18,7 +18,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'relay/**/*.test.ts'],
     setupFiles: ['./src/test-setup.ts'],
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
