@@ -46,9 +46,25 @@ jobs:
       - run: npm ci
       - run: python3 scripts/ci_run.py npx --yes firebase-tools@16 emulators:exec --project demo-planner --only firestore "npm run test:emulator"
 
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: python3 scripts/ci_run.py npx --yes firebase-tools@16 emulators:exec --project demo-planner --only auth,firestore "npm run test:e2e"
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [check, emulator]
+    needs: [check, emulator, e2e]
     runs-on: ubuntu-latest
     permissions:
       pages: write

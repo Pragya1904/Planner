@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
-    "test:emulator": "vitest run --config vitest.emulator.config.ts"
+    "test:emulator": "vitest run --config vitest.emulator.config.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "firebase": "^13.5.1",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.19.5",
