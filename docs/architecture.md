@@ -27,7 +27,7 @@ Features never import each other; they communicate through domain events. Lint e
 - Registry (open/closed): new features plug in without changes to the shell.
 - Observer: habit or goal events feed XP, trophies and balance.
 - Strategy: streak and XP rules.
-- Adapter: isolates the Firebase SDK.
+- Adapter: isolates the Firebase SDK and the steps provider, so another source can replace Google Health.
 
 ## Data
 Everything sits under users/{uid}/..., one collection per feature. Each document carries a schema
@@ -38,5 +38,9 @@ The Firebase web config is public by design; access is enforced by Firestore rul
 uses an allowlist document created in the Firebase console, so no email or ID is committed.
 
 ## Testing
+Scripts are written in Python. The Firebase Emulator needs Java, so rules and sign-in tests run only in
+GitHub Actions, where Java is preinstalled; nothing Java is installed locally. Local tests use the
+in-memory repositories.
+
 Each feature brings unit and integration tests; each milestone adds end-to-end journeys.
 CI runs the whole accumulated suite on every pull request. A bug fix starts with a failing test.

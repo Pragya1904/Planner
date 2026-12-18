@@ -23,4 +23,3 @@ There is no earlier milestone, so this suite becomes the regression baseline.
 ## Needed from you
 - An empty public GitHub repository named Planner (no README or licence).
 - A Firebase project on the Spark plan with Google sign-in and Firestore enabled (before step 4).
-- Permission to install Java with Homebrew, for the Firebase emulator (before step 4).
