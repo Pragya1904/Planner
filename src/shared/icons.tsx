@@ -45,3 +45,9 @@ export const TrophyIcon = () => (
     <path d="M8 4h8v5a4 4 0 0 1-8 0Zm0 1H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 3v4m-4 3h8" />
   </Icon>
 );
+
+export const BookIcon = () => (
+  <Icon>
+    <path d="M12 6c-2-1.5-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500Zm0 0v14" />
+  </Icon>
+);

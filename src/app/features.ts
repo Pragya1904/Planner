@@ -8,6 +8,7 @@ import { todosFeature } from '@features/todos';
 import { waterFeature } from '@features/water';
 import { sleepFeature } from '@features/sleep';
 import { moodFeature } from '@features/mood';
+import { journalFeature } from '@features/journal';
 
 /** Add a new feature here; nothing else in the app needs to change. */
 export const registry = createRegistry([
@@ -19,5 +20,6 @@ export const registry = createRegistry([
   gamificationFeature,
   sleepFeature,
   moodFeature,
+  journalFeature,
   settingsFeature,
 ]);
