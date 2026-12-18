@@ -13,6 +13,14 @@ export const gamificationFeature: FeatureModule = {
       component: lazy(() => import('./TrophiesPage')),
     },
   ],
-  widgets: [{ id: 'forest', order: 40, component: lazy(() => import('./ForestCard')) }],
+  widgets: [
+    { id: 'forest', order: 40, component: lazy(() => import('./ForestCard')) },
+    {
+      id: 'consistency',
+      order: 50,
+      size: 'wide',
+      component: lazy(() => import('./ConsistencyCard')),
+    },
+  ],
   sidebar: lazy(() => import('./SidebarLevel')),
 };
