@@ -6,9 +6,9 @@
 | Repository contract: in-memory and Firestore | Pass |
 | Security rules: signed out, not allowlisted, other user, owner | Pass |
 | End to end on laptop, iPad and phone sizes (emulator) | Pass |
-| Real Google sign-in on the live site | **Pending: owner** |
+| Real Google sign-in on the live site | Pass (confirmed by owner) |
 
-M0 is tagged `v0.1.0` after the pending check passes. There is no earlier milestone, so this suite is the
+M0 is tagged `v0.1.0`. There is no earlier milestone, so this suite is the
 regression baseline.
 
 ## Known points
