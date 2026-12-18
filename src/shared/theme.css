@@ -348,7 +348,7 @@ button.danger {
 }
 
 /* The whole tile is the checkbox. */
-input.tile__check {
+.tile input.tile__check {
   position: absolute;
   inset: 0;
   z-index: 1;
