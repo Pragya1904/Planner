@@ -31,6 +31,7 @@ describe('createRegistry', () => {
       widgets: [],
       quickAdds: [],
       sidebar: [],
+      agenda: [],
     });
   });
 
