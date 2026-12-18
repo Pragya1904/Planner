@@ -9,6 +9,7 @@
 | Breathing: leaving the page discards the session | End to end |
 | Steps: target met and unmet, corrections, history across month and year ends | Pass (unit) |
 | Meals: log, delete, empty note ignored | Pass (unit) |
+| Meal XP: every answer combination, limit of 1 to 3, delete, earlier dates, old meals, day never below 0 | Pass (unit) |
 | Steps card at most 10% of the screen (laptop 2.0%, iPad 4.0%, phone 7.4%) | Pass |
 | Saved data survives a reload; no sideways scrolling; earlier journeys | End to end (GitHub Actions) |
 | Owner tries it on the live site | Pending |
@@ -27,3 +28,5 @@
 - Journal text is saved when you leave a field, press Save or leave the page.
 - Earlier days of steps can be corrected on the Health page. XP already earned for a past day is kept.
 - A breathing session is discarded if you leave the Today page.
+- Changing the meal limit applies to today and to meals changed afterwards; earlier days keep their XP.
+- A change made a split second before closing or reloading the page may not be saved.
