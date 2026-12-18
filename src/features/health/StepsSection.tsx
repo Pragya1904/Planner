@@ -45,12 +45,15 @@ export function StepsSection({ steps }: { steps: ReturnType<typeof useSteps> }) 
             }
           />
         </label>
-        <StepsInput
-          key={day}
-          label="Steps on that day"
-          value={days.find((item) => item.id === day)?.steps}
-          onSave={(next) => setSteps(day, next)}
-        />
+        <div className="history__entry">
+          <span aria-hidden="true">Steps</span>
+          <StepsInput
+            key={day}
+            label="Steps on that day"
+            value={days.find((item) => item.id === day)?.steps}
+            onSave={(next) => setSteps(day, next)}
+          />
+        </div>
         <label>
           Daily target
           <input

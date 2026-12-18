@@ -28,7 +28,24 @@
   grid-column: 1 / -1;
   width: 100%;
   height: 0.4rem;
-  accent-color: #5f9a78;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.steps progress::-webkit-progress-bar {
+  background: var(--sand);
+}
+
+.steps progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: #5f9a78;
+}
+
+.steps progress::-moz-progress-bar {
+  background: #5f9a78;
 }
 
 .health {
@@ -44,6 +61,16 @@
 
 .health h2 {
   margin-top: 0;
+}
+
+.history__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.history__entry input {
+  width: 7.5rem;
 }
 
 .history {
