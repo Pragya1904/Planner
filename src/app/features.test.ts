@@ -6,6 +6,7 @@ it('puts every dashboard feature on Today, scenery first', () => {
     'scenery',
     'habits',
     'water',
+    'timeline',
     'sleep',
     'mood',
     'breathing',
