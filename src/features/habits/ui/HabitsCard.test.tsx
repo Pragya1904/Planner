@@ -1,24 +1,9 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { DataProvider } from '@core/data/DataContext';
-import type { Entity, RepositoryFactory } from '@core/data/Repository';
-import { InMemoryRepository } from '../../../infrastructure/memory/InMemoryRepository';
+import { renderWithData } from '../../../test-utils';
 import HabitsCard from './HabitsCard';
 
-function setup() {
-  const stores = new Map<string, InMemoryRepository<Entity>>();
-  const repositories = (<T extends Entity>(_: string, name: string) => {
-    const repository = stores.get(name) ?? new InMemoryRepository<Entity>();
-    stores.set(name, repository);
-    return repository as unknown as InMemoryRepository<T>;
-  }) as RepositoryFactory;
-  render(
-    <DataProvider userId="u" repositories={repositories}>
-      <HabitsCard />
-    </DataProvider>,
-  );
-  return (name: string) => repositories<Entity>('u', name).list();
-}
+const setup = () => renderWithData(<HabitsCard />);
 
 const click = async (name: string) => fireEvent.click(await screen.findByRole('button', { name }));
 const type = (label: string, value: string) =>

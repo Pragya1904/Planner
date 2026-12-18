@@ -28,6 +28,7 @@ export default defineConfig({
         'src/infrastructure/firebase/**',
         'src/app/composition.ts',
         'src/main.tsx',
+        'src/test-utils.tsx',
       ],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },

@@ -388,6 +388,42 @@ input[type='checkbox'] {
   }
 }
 
+.glass {
+  display: block;
+  width: 8rem;
+  margin: 0 auto 0.75rem;
+}
+
+.glass__water {
+  fill: var(--sky);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.6s ease;
+}
+
+.glass__outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: 0.4;
+}
+
+.row--centre {
+  justify-content: center;
+}
+
+.water-target {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.water-target input {
+  width: 4.5rem;
+}
+
 /* Phones: the sidebar becomes a top bar. */
 @media (max-width: 640px) {
   .shell,
