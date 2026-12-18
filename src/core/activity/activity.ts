@@ -1,7 +1,17 @@
 import type { DayKey } from '../dates/day';
 import type { Entity } from '../data/Repository';
 
-export const XP = { habit: 10, bonus: 20, water: 10, todo: 5 } as const;
+export const XP = {
+  habit: 10,
+  bonus: 20,
+  water: 10,
+  todo: 5,
+  steps: 10,
+  journal: 10,
+  mood: 5,
+  sleep: 5,
+  breathing: 5,
+} as const;
 
 /**
  * What was achieved on one day; its id is the day. Features write it and gamification reads it, so

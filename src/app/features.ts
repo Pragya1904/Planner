@@ -6,6 +6,7 @@ import { settingsFeature } from '@features/settings';
 import { todayFeature } from '@features/today';
 import { todosFeature } from '@features/todos';
 import { waterFeature } from '@features/water';
+import { sleepFeature } from '@features/sleep';
 
 /** Add a new feature here; nothing else in the app needs to change. */
 export const registry = createRegistry([
@@ -15,5 +16,6 @@ export const registry = createRegistry([
   waterFeature,
   todosFeature,
   gamificationFeature,
+  sleepFeature,
   settingsFeature,
 ]);
