@@ -24,5 +24,9 @@ export function TimelineCard({ item, onOpen }: { item: TimedItem; onOpen: () => 
       </label>
     );
   }
-  return <div className={className}>{text}</div>;
+  return (
+    <div className={className} title={item.from && `${item.title} (${item.from})`}>
+      {text}
+    </div>
+  );
 }

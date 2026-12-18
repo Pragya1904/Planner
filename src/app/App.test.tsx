@@ -9,6 +9,7 @@ const services = (overrides: Partial<Services> = {}): Services => ({
   auth: new InMemoryAuth({ id: 'uid-1', name: 'Sam' }),
   hasAccess: async () => true,
   repositories: () => new InMemoryRepository(),
+  fetchFeed: null,
   ...overrides,
 });
 

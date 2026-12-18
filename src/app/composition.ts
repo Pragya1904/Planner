@@ -1,6 +1,7 @@
 import type { Entity } from '@core/data/Repository';
 import type { Services } from '@core/services';
 import { createFirebaseServices } from '@infrastructure/firebase/createFirebaseServices';
+import { demoFeed } from '@infrastructure/memory/demoFeed';
 import { InMemoryAuth } from '@infrastructure/memory/InMemoryAuth';
 import { InMemoryRepository } from '@infrastructure/memory/InMemoryRepository';
 
@@ -12,6 +13,7 @@ export function createServices(): Services | null {
     return {
       auth: new InMemoryAuth({ id: 'demo', name: 'Demo' }),
       hasAccess: async () => true,
+      fetchFeed: demoFeed,
       repositories: <T extends Entity>(userId: string, name: string) => {
         const key = `${userId}/${name}`;
         const repository = stores.get(key) ?? new InMemoryRepository<Entity>();
@@ -28,7 +30,7 @@ export function createServices(): Services | null {
       projectId: 'demo-planner',
       appId: 'demo',
     };
-    return createFirebaseServices(demo, true);
+    return createFirebaseServices(demo, true, import.meta.env.VITE_CALENDAR_RELAY_URL);
   }
 
   const settings = {
@@ -37,5 +39,7 @@ export function createServices(): Services | null {
     projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
   };
-  return Object.values(settings).every(Boolean) ? createFirebaseServices(settings, false) : null;
+  return Object.values(settings).every(Boolean)
+    ? createFirebaseServices(settings, false, import.meta.env.VITE_CALENDAR_RELAY_URL)
+    : null;
 }

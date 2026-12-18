@@ -11,6 +11,7 @@ import type { Services } from '@core/services';
 import { firestoreAccessCheck } from './access';
 import { FirebaseAuthService } from './FirebaseAuthService';
 import { FirestoreRepository } from './FirestoreRepository';
+import { relayFeed } from './relayFeed';
 
 export interface FirebaseSettings {
   apiKey: string;
@@ -19,7 +20,11 @@ export interface FirebaseSettings {
   appId: string;
 }
 
-export function createFirebaseServices(settings: FirebaseSettings, useEmulator: boolean): Services {
+export function createFirebaseServices(
+  settings: FirebaseSettings,
+  useEmulator: boolean,
+  relayUrl?: string,
+): Services {
   const app = initializeApp(settings);
   const auth = getAuth(app);
   const db = initializeFirestore(app, {
@@ -38,5 +43,6 @@ export function createFirebaseServices(settings: FirebaseSettings, useEmulator: 
     hasAccess: firestoreAccessCheck(db),
     repositories: <T extends Entity>(userId: string, name: string) =>
       new FirestoreRepository<T>(db, userId, name),
+    fetchFeed: relayUrl ? relayFeed(relayUrl, auth) : null,
   };
 }

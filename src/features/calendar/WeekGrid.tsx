@@ -118,7 +118,7 @@ function Block({ item, onOpen }: { item: AgendaItem; onOpen: (item: AgendaItem) 
       {item.start && (
         <small>
           {item.start}
-          {item.kind === 'event' && ` – ${item.end}`}
+          {(item.kind === 'event' || item.kind === 'external') && ` – ${item.end}`}
         </small>
       )}
     </>
@@ -140,7 +140,7 @@ function Block({ item, onOpen }: { item: AgendaItem; onOpen: (item: AgendaItem) 
     );
   }
   return (
-    <div className={className}>
+    <div className={className} title={item.from && `${item.title} (${item.from})`}>
       {text}
       {item.done && <span className="visually-hidden">done</span>}
     </div>

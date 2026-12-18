@@ -3,6 +3,7 @@ import { pickColour } from '@core/colours';
 import { useCollection } from '@core/data/DataContext';
 import type { DayKey } from '@core/dates/day';
 import { eventItems, type CalendarEvent, type EventDetails } from './event';
+import { useSubscriptionItems } from './subscriptions/useSubscriptions';
 
 export function useEvents() {
   const events = useCollection<CalendarEvent>('events');
@@ -25,5 +26,7 @@ export function useEvents() {
 
 export function useEventAgenda(days: DayKey[]): Agenda {
   const { status, retry, events } = useEvents();
-  return { status, retry, items: eventItems(events, days) };
+  // Outside calendars never hold up the planner's own events.
+  const external = useSubscriptionItems(days);
+  return { status, retry, items: [...eventItems(events, days), ...external] };
 }
