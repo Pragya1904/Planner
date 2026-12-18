@@ -38,11 +38,15 @@ export function DataProvider({ userId, repositories, children }: Props) {
   );
 }
 
+export function useStore<T extends Entity>(name: string): CollectionStore<T> {
+  const getStore = useContext(DataContext);
+  if (!getStore) throw new Error('useStore needs a DataProvider');
+  return getStore<T>(name);
+}
+
 /** Every component using the same name shares one store, so they stay in step. */
 export function useCollection<T extends Entity>(name: string) {
-  const getStore = useContext(DataContext);
-  if (!getStore) throw new Error('useCollection needs a DataProvider');
-  const store = getStore<T>(name);
+  const store = useStore<T>(name);
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
 
   return {

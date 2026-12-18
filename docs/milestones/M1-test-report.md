@@ -9,9 +9,9 @@
 | Text contrast (WCAG AA) on page, card, habit and night colours | Pass |
 | Keyboard add and tick; no animation with reduced motion | Pass |
 | End to end on laptop, iPad and phone sizes, with the M0 journeys | Pass |
-| Owner tries it on the live site | **Pending** |
+| Owner tries it on the live site, after the look was reworked to match the reference | Pass |
 
-M1 is tagged `v0.2.0` after the pending check passes.
+M1 is tagged `v0.2.0`.
 
 ## Not covered
 - iPad and phone sizes are emulated, not physical devices.
