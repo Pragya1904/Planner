@@ -9,7 +9,7 @@
 | Breathing: leaving the page discards the session | End to end |
 | Steps: target met and unmet, corrections, history across month and year ends | Pass (unit) |
 | Meals: log, delete, empty note ignored | Pass (unit) |
-| Steps card at most 10% of the screen (laptop 2.0%, iPad 2.2%, phone 7.4%) | Pass |
+| Steps card at most 10% of the screen (laptop 2.0%, iPad 4.0%, phone 7.4%) | Pass |
 | Saved data survives a reload; no sideways scrolling; earlier journeys | End to end (GitHub Actions) |
 | Owner tries it on the live site | Pending |
 
