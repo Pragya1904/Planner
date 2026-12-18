@@ -7,7 +7,7 @@ const restrict = (files, patterns) => ({
   rules: { 'no-restricted-imports': ['error', { patterns }] },
 });
 const firebase = {
-  group: ['firebase', 'firebase/*'],
+  regex: '^firebase(/|$)',
   message: 'Use Firebase only in infrastructure.',
 };
 const upward = {
