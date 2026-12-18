@@ -10,8 +10,9 @@ export interface Page {
 export interface Widget {
   id: string;
   order: number;
-  /** A banner spans the whole width without a card around it; wide cards take two columns, tall ones two rows. */
-  size?: 'banner' | 'wide' | 'tall';
+  /** A banner spans the whole width without a card around it; wide cards take two columns, tall ones two rows,
+   * and compact ones stay small. */
+  size?: 'banner' | 'wide' | 'tall' | 'compact';
   component: ComponentType;
 }
 

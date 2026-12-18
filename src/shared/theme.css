@@ -201,6 +201,10 @@ button {
   margin: 0 0 0.75rem;
 }
 
+.slot.slot--compact {
+  padding: 0.6rem 1rem;
+}
+
 .banner-error {
   position: fixed;
   inset: auto 1rem 1rem auto;
