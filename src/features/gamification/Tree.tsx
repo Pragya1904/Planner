@@ -25,9 +25,9 @@ function blossoms(count: number, spread: number) {
 
 /** Grows taller, then bushier, as the level rises. */
 export function Tree({ level }: { level: number }) {
-  const growth = Math.min(1, 0.35 + (level - 1) * 0.08);
+  const growth = Math.min(1, 0.55 + (level - 1) * 0.065);
   const branches = BRANCHES.slice(0, Math.max(0, level - 1));
-  const leaves = blossoms(Math.min(150, 6 + (level - 1) * 13), Math.min(1, 0.4 + level * 0.055));
+  const leaves = blossoms(Math.min(150, 14 + (level - 1) * 12), Math.min(1, 0.4 + level * 0.055));
 
   return (
     <svg className="tree" viewBox="0 0 200 215" aria-hidden="true">

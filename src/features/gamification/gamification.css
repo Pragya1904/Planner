@@ -37,7 +37,23 @@
 .forest progress {
   width: 100%;
   height: 0.5rem;
-  accent-color: var(--meadow);
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.forest progress::-webkit-progress-bar {
+  background: var(--sand);
+}
+
+.forest progress::-webkit-progress-value {
+  background: var(--meadow);
+}
+
+.forest progress::-moz-progress-bar {
+  background: var(--meadow);
 }
 
 .forest__xp {
@@ -51,7 +67,7 @@
 .toast {
   position: fixed;
   right: 1rem;
-  top: 1rem;
+  bottom: 1rem;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -75,7 +91,7 @@
 
 @keyframes toast-in {
   from {
-    transform: translateY(-1rem);
+    transform: translateY(1rem);
     opacity: 0;
   }
 }

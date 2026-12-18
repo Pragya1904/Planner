@@ -24,7 +24,9 @@ export default function ConsistencyCard() {
   return (
     <>
       <h2>Consistency, last {WEEKS} weeks</h2>
-      <p className="muted">{active} active days</p>
+      <p className="muted">
+        {active} active {active === 1 ? 'day' : 'days'}
+      </p>
       <svg
         className="heatmap"
         viewBox={`0 0 ${WEEKS * 12} 84`}
