@@ -15,5 +15,8 @@ export const calendarFeature: FeatureModule = {
     },
   ],
   quickAdds: [{ id: 'event', label: 'Event', component: lazy(() => import('./QuickAddEvent')) }],
+  widgets: [
+    { id: 'timeline', order: 21, size: 'banner', component: lazy(() => import('./DayTimeline')) },
+  ],
   agenda: useEventAgenda,
 };

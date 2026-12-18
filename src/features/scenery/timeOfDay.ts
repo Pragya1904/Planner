@@ -1,11 +1,6 @@
-export type Period = 'morning' | 'afternoon' | 'evening' | 'night';
+import { periodOf, type Period } from '@core/dates/period';
 
-export function periodOf(hour: number): Period {
-  if (hour >= 5 && hour < 12) return 'morning';
-  if (hour >= 12 && hour < 17) return 'afternoon';
-  if (hour >= 17 && hour < 20) return 'evening';
-  return 'night';
-}
+export { periodOf, type Period };
 
 export const greeting: Record<Period, string> = {
   morning: 'Good morning',
