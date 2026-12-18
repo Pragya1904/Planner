@@ -1,6 +1,12 @@
 import { useState, type FormEvent } from 'react';
 
-export function TodoForm({ onAdd }: { onAdd: (title: string) => void }) {
+interface Props {
+  onAdd: (title: string) => void;
+  /** Set when the form is what the user just opened. */
+  focused?: boolean;
+}
+
+export function TodoForm({ onAdd, focused }: Props) {
   const [title, setTitle] = useState('');
 
   const submit = (event: FormEvent) => {
@@ -15,6 +21,7 @@ export function TodoForm({ onAdd }: { onAdd: (title: string) => void }) {
       <input
         value={title}
         maxLength={140}
+        autoFocus={focused}
         aria-label="New to-do"
         placeholder="New to-do"
         onChange={(e) => setTitle(e.target.value)}

@@ -7,6 +7,7 @@ export default function QuickAddTodo({ onDone }: { onDone: () => void }) {
 
   return (
     <TodoForm
+      focused
       onAdd={(title) => {
         add(title);
         onDone();

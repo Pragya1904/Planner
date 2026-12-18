@@ -33,3 +33,19 @@ test('habits, water and to-dos are saved and survive a reload', async ({ page, r
   await page.getByRole('button', { name: 'Remove and delete history' }).click();
   await expect(page.getByText('Plant your first habit')).toBeVisible();
 });
+
+test('works from the keyboard and stays still with reduced motion', async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await signInAllowed(page, request);
+
+  await page.getByRole('button', { name: 'Add habit' }).press('Enter');
+  await page.keyboard.type('Stretch');
+  await page.keyboard.press('Enter');
+  await page.getByRole('checkbox', { name: /Stretch/ }).press('Space');
+
+  await expect(page.getByText('Every habit done today')).toBeVisible();
+  const running = await page.evaluate(
+    () => document.getAnimations().filter((animation) => animation.playState === 'running').length,
+  );
+  expect(running).toBe(0);
+});
