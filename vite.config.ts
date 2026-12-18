@@ -20,5 +20,16 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test-setup.ts'],
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      // Firebase adapters and wiring are exercised by the emulator and end-to-end jobs.
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/infrastructure/firebase/**',
+        'src/app/composition.ts',
+        'src/main.tsx',
+      ],
+      thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
+    },
   },
 });
