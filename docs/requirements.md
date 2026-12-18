@@ -1,4 +1,4 @@
-# Requirements (v0.5)
+# Requirements (v0.6)
 
 Once approved this is frozen. Later changes go through a pull request that edits this file.
 Source: a screen recording of a planner demo, reviewed frame by frame (audio not used).
@@ -33,7 +33,7 @@ Every milestone also delivers the dashboard card for its features.
 | F12 | Consistency grid | M2 |
 | F13 | Health and Nutrition section: daily steps with a 10,000 target and history, typed in by hand; its dashboard card covers at most 10% of the screen | M3 |
 | F14 | Steps sync from Google Health: removed from scope | - |
-| F15 | Nutrition: a simple meal log | M3 |
+| F15 | Nutrition: a simple meal log. Each meal is marked for protein, fibre, carbs (+5 XP each) and home cooked (+5) or outside food (-5); 1 to 3 meals a day earn XP, chosen by you; a day's XP never drops below 0 ([rules](milestones/M3-meal-xp.md)) | M3 |
 | F16 | Sleep log with animated dial and weekly view | M3 |
 | F17 | Mood and energy check-in, mood history | M3 |
 | F18 | Journal: three good things, free text | M3 |

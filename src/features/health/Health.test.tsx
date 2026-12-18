@@ -1,11 +1,36 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { addDays, toDayKey } from '@core/dates/day';
 import { renderWithData } from '../../test-utils';
-import { mealsOn, mealTypeAt, parseSteps, stepHistory, type Meal } from './health';
+import {
+  clampMealLimit,
+  mealsOn,
+  mealTypeAt,
+  mealXp,
+  parseSteps,
+  scoredMeals,
+  stepHistory,
+  type Meal,
+} from './health';
 import HealthPage from './HealthPage';
 import StepsCard from './StepsCard';
+
+const answer = (protein: boolean, fibre: boolean, carbs: boolean, home: boolean) => {
+  const pick = (group: string, name: string) =>
+    fireEvent.click(within(screen.getByRole('group', { name: group })).getByLabelText(name));
+  pick('Protein?', protein ? 'Yes' : 'No');
+  pick('Fibre?', fibre ? 'Yes' : 'No');
+  pick('Carbs?', carbs ? 'Yes' : 'No');
+  pick('Where from?', home ? 'Home cooked' : 'Outside');
+};
+
+function log(time: string, note: string, answers: [boolean, boolean, boolean, boolean]) {
+  fireEvent.change(screen.getByLabelText('Time'), { target: { value: time } });
+  fireEvent.change(screen.getByLabelText('What did you have?'), { target: { value: note } });
+  answer(...answers);
+  fireEvent.click(screen.getByRole('button', { name: 'Log meal' }));
+}
 
 const card = (
   <MemoryRouter>
@@ -92,11 +117,75 @@ describe('health', () => {
     fireEvent.change(screen.getByLabelText('Time'), { target: { value: '12:30' } });
     fireEvent.change(note, { target: { value: ' Dal and rice ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Log meal' }));
+    expect(await stored('meals')).toEqual([]);
+    answer(true, true, true, true);
+    fireEvent.click(screen.getByRole('button', { name: 'Log meal' }));
 
     expect(await stored('meals')).toMatchObject([
       { time: '12:30', meal: 'Lunch', note: 'Dal and rice' },
     ]);
     fireEvent.click(screen.getByRole('button', { name: /Delete Dal and rice/ }));
     expect(screen.getByText('No meals logged for this day.')).toBeDefined();
+  });
+
+  it('scores every combination of answers', () => {
+    const flags = [true, false];
+    for (const protein of flags)
+      for (const fibre of flags)
+        for (const carbs of flags)
+          for (const homeCooked of flags) {
+            const yes = [protein, fibre, carbs].filter(Boolean).length;
+            expect(mealXp({ protein, fibre, carbs, homeCooked } as Meal)).toBe(
+              yes * 5 + (homeCooked ? 5 : -5),
+            );
+          }
+    expect(mealXp({} as Meal)).toBe(0);
+  });
+
+  it('counts at most three answered meals, the earliest first', () => {
+    const meal = (time: string, homeCooked?: boolean) => ({ day: 'd', time, homeCooked }) as Meal;
+    const meals = [meal('20:00', true), meal('07:00'), meal('08:00', true), meal('12:00', false)];
+    meals.push(meal('15:00', true));
+
+    expect(scoredMeals(meals, 'd', 9).map((m) => m.time)).toEqual(['08:00', '12:00', '15:00']);
+    expect(scoredMeals(meals, 'd', 1).map((m) => m.time)).toEqual(['08:00']);
+    expect([0, 1, 2.4, 7, Number.NaN].map(clampMealLimit)).toEqual([3, 1, 2, 3, 3]);
+  });
+
+  it('moves XP as meals are added and removed, and follows the chosen limit', async () => {
+    const stored = renderWithData(<HealthPage />);
+    await screen.findByLabelText('What did you have?');
+    const earned = async (entries: Record<string, number>) =>
+      waitFor(async () => expect((await stored('activity'))[0]).toMatchObject({ entries }));
+
+    log('08:00', 'Eggs', [true, true, true, true]);
+    log('13:00', 'Chips', [false, false, false, false]);
+    await earned({ meals: 15 });
+    expect(screen.getByText(/outside · -5 XP/)).toBeDefined();
+
+    fireEvent.change(screen.getByLabelText('Meals a day that earn XP'), { target: { value: '1' } });
+    await earned({ meals: 20 });
+    expect(screen.getByText(/outside · no XP/)).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: /Delete Eggs/ }));
+    await earned({ meals: -5 });
+    fireEvent.click(screen.getByRole('button', { name: /Delete Chips/ }));
+    await waitFor(async () => expect((await stored('activity'))[0]).toMatchObject({ entries: {} }));
+    expect(await stored('healthSettings')).toMatchObject([{ mealLimit: 1 }]);
+  });
+
+  it('updates the XP of an earlier date when a meal is logged late', async () => {
+    const stored = renderWithData(<HealthPage />);
+    await screen.findByLabelText('What did you have?');
+    const yesterday = addDays(toDayKey(new Date()), -1);
+
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: yesterday } });
+    log('19:00', 'Soup', [true, false, false, true]);
+
+    await waitFor(async () =>
+      expect(await stored('activity')).toContainEqual(
+        expect.objectContaining({ id: yesterday, entries: { meals: 10 } }),
+      ),
+    );
   });
 });

@@ -14,16 +14,43 @@ export interface StepDay extends Entity {
 }
 
 export interface HealthSettings extends Entity {
-  stepTarget: number;
+  stepTarget?: number;
+  mealLimit?: number;
 }
 
-export interface Meal extends Entity {
+export interface Meal extends Entity, Partial<MealAnswers> {
   day: DayKey;
   /** 24-hour HH:MM. */
   time: string;
   meal: MealType;
   note: string;
 }
+
+/** Missing on meals logged before these were asked. */
+export interface MealAnswers {
+  protein: boolean;
+  fibre: boolean;
+  carbs: boolean;
+  homeCooked: boolean;
+}
+
+export const MAX_SCORED_MEALS = 3;
+const MEAL_POINTS = 5;
+
+export const clampMealLimit = (value: number): number =>
+  Math.min(MAX_SCORED_MEALS, Math.max(1, Math.round(value) || MAX_SCORED_MEALS));
+
+const isAnswered = (meal: Meal): boolean => meal.homeCooked !== undefined;
+
+export function mealXp(meal: Meal): number {
+  if (!isAnswered(meal)) return 0;
+  const nutrients = [meal.protein, meal.fibre, meal.carbs].filter(Boolean).length;
+  return (nutrients + (meal.homeCooked ? 1 : -1)) * MEAL_POINTS;
+}
+
+/** The meals of a day that count: the first answered ones by time, up to the limit. */
+export const scoredMeals = (meals: Meal[], day: DayKey, limit: number): Meal[] =>
+  mealsOn(meals, day).filter(isAnswered).slice(0, clampMealLimit(limit));
 
 /** A whole number of steps within limits, or nothing if the text is not a number. */
 export function parseSteps(text: string): number | undefined {

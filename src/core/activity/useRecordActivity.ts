@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useStore } from '../data/DataContext';
 import type { DayKey } from '../dates/day';
 import { applyChange, backfill, emptyActivity, type ActivityDay, type Change } from './activity';
@@ -37,4 +37,25 @@ export function useRecordActivity(
       update(today, (current) => applyChange(current, change));
     });
   }, [store, today, payload, ready]);
+}
+
+/**
+ * Records a change to any day, past ones included, at the moment the user makes it. Use this where
+ * an edit or deletion should move XP that was already recorded.
+ */
+export function useChangeActivity(): (day: DayKey, change: Change) => void {
+  const store = useStore<ActivityDay>(ACTIVITY);
+
+  return useCallback(
+    (day, change) => {
+      void store.load().then(() => {
+        if (store.getSnapshot().status !== 'ready') return;
+        const current =
+          store.getSnapshot().items.find((item) => item.id === day) ?? emptyActivity(day);
+        const next = applyChange(current, change);
+        if (next !== current) store.save(next);
+      });
+    },
+    [store],
+  );
 }

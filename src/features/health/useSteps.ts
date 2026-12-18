@@ -10,7 +10,8 @@ export function useSteps() {
   const store = useStore<StepDay>('stepDays');
   const settings = useCollection<HealthSettings>('healthSettings');
   const ready = daily.status === 'ready' && settings.status === 'ready';
-  const target = settings.items[0]?.stepTarget ?? DEFAULT_STEP_TARGET;
+  const current = settings.items[0];
+  const target = current?.stepTarget ?? DEFAULT_STEP_TARGET;
   const earned = { set: { steps: XP.steps } };
 
   useRecordActivity(
@@ -35,6 +36,7 @@ export function useSteps() {
     setSteps: (day: string, steps: number) => store.save({ id: day, schemaVersion: 1, steps }),
     setTarget: (value: number) =>
       settings.save({
+        ...current,
         id: 'health',
         schemaVersion: 1,
         stepTarget: Math.min(MAX_STEPS, Math.max(1, Math.round(value) || 1)),

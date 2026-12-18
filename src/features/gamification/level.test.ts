@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { levelOf, stageOf, totalXp } from './level';
+import { dayXp } from './level';
 
 describe('levels', () => {
   it.each([
@@ -26,5 +27,15 @@ describe('levels', () => {
       'Wildwood',
       'Wildwood',
     ]);
+  });
+});
+
+describe('a day with outside food', () => {
+  const day = (entries: Record<string, number>) => ({ id: 'd', schemaVersion: 1, entries });
+
+  it('loses XP but never counts below zero', () => {
+    expect(dayXp(day({ water: 10, meals: -5 }))).toBe(5);
+    expect(dayXp(day({ meals: -15 }))).toBe(0);
+    expect(totalXp([day({ water: 10 }), day({ meals: -15 })])).toBe(10);
   });
 });
