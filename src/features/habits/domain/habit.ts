@@ -1,20 +1,10 @@
 import type { DayKey } from '@core/dates/day';
 import type { Entity } from '@core/data/Repository';
+import type { Colour } from '@core/colours';
+import type { Repeat, Schedule } from '@core/schedule/repeat';
 
-export const COLOURS = ['sky', 'peach', 'lavender', 'sage', 'sand', 'blush'] as const;
-export type Colour = (typeof COLOURS)[number];
-
-export type Repeat =
-  | { type: 'daily' }
-  | { type: 'weekdays'; days: number[] }
-  | { type: 'interval'; every: number; unit: 'day' | 'week' | 'month' }
-  | { type: 'weekly'; times: number };
-
-/** A repeat rule and the day it took effect. Keeping old rules keeps past streaks correct. */
-export interface Schedule {
-  from: DayKey;
-  repeat: Repeat;
-}
+export { COLOURS, pickColour, type Colour } from '@core/colours';
+export type { Repeat, Schedule } from '@core/schedule/repeat';
 
 /** What the user chooses in the form. */
 export interface HabitDetails {
@@ -50,11 +40,3 @@ export interface HabitDay extends Entity {
 
 export const currentRepeat = (habit: Habit): Repeat =>
   habit.schedules.at(-1)?.repeat ?? { type: 'daily' };
-
-/** A random colour among those used least, so that colours stay varied. */
-export function pickColour(used: Colour[], random: () => number = Math.random): Colour {
-  const counts = COLOURS.map((colour) => used.filter((other) => other === colour).length);
-  const fewest = Math.min(...counts);
-  const candidates = COLOURS.filter((_, index) => counts[index] === fewest);
-  return candidates[Math.floor(random() * candidates.length)] ?? COLOURS[0];
-}
