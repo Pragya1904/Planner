@@ -1,0 +1,196 @@
+.scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 17rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(#a9cdee, #e8f2fb 70%);
+  color: var(--ink);
+}
+
+.scene--morning {
+  background: linear-gradient(#b9d0ea, #fbe3d2 55%, #fdeee4);
+}
+
+.scene--evening {
+  background: linear-gradient(#8c86c4, #f4cad6 55%, #f9d9b8);
+}
+
+.scene--night {
+  background: linear-gradient(#1f1e4a, #35336b 60%, #6c67a5);
+  color: #fffdfb;
+}
+
+.scene__sun {
+  position: absolute;
+  top: 1.5rem;
+  right: 18%;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #ffe6a0;
+  box-shadow: 0 0 2rem 0.75rem rgb(255 230 160 / 60%);
+}
+
+.scene--morning .scene__sun {
+  top: 5rem;
+  right: 30%;
+}
+
+.scene--night .scene__sun {
+  background: #f4f1ff;
+  box-shadow: 0 0 1.5rem 0.25rem rgb(244 241 255 / 45%);
+}
+
+.scene__cloud {
+  position: absolute;
+  width: 5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 80%);
+  animation: drift 60s linear infinite alternate;
+}
+
+.scene--night .scene__cloud {
+  opacity: 0.2;
+}
+
+.scene__cloud--one {
+  top: 3rem;
+  left: 40%;
+}
+
+.scene__cloud--two {
+  top: 6rem;
+  left: 70%;
+  animation-duration: 90s;
+}
+
+.scene__balloon {
+  position: absolute;
+  top: 2rem;
+  right: 6%;
+  width: 2.5rem;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.scene__text {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+}
+
+.scene__text p {
+  margin: 0;
+}
+
+.scene__greeting {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  overflow-wrap: anywhere;
+}
+
+.scene__land {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 10rem;
+}
+
+.scene__flowers {
+  position: absolute;
+  inset: auto 1rem 0.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.1rem, 2vw, 1.5rem);
+}
+
+.flower {
+  flex: 0 1 2.5rem;
+  min-width: 0;
+  height: 5rem;
+}
+
+.flower__stem {
+  fill: none;
+  stroke: #4f7d55;
+  stroke-width: 3;
+}
+
+.flower__leaf {
+  fill: #5f8f68;
+}
+
+.flower__head {
+  fill: currentcolor;
+  stroke: rgb(59 42 36 / 45%);
+  stroke-width: 1;
+  transform-origin: 20px 24px;
+}
+
+.flower--bloom .flower__head {
+  animation: bloom 0.8s ease;
+}
+
+.flower__centre {
+  fill: #ffe6a0;
+}
+
+.scene__shower span {
+  position: absolute;
+  top: -1rem;
+  width: 0.6rem;
+  height: 0.9rem;
+  border-radius: 50% 0;
+  opacity: 0;
+  animation: fall 3s ease-in forwards;
+}
+
+@keyframes bloom {
+  from {
+    transform: scale(0.2) rotate(-60deg);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-6rem);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(0.8rem);
+  }
+}
+
+@keyframes fall {
+  10% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(19rem) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+/* Narrow screens: keep the sun, moon and balloon clear of the greeting. */
+@media (max-width: 640px) {
+  .scene__text {
+    padding-top: 5rem;
+  }
+
+  .scene__sun,
+  .scene--morning .scene__sun {
+    top: 1rem;
+    right: 28%;
+  }
+
+  .scene__balloon {
+    top: 0.75rem;
+  }
+
+  .scene {
+    min-height: 20rem;
+  }
+}
