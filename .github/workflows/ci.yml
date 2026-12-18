@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - run: npm ci
       - run: python3 scripts/ci_run.py npx --yes firebase-tools@16 emulators:exec --project demo-planner --only firestore "npm run test:emulator"
 
