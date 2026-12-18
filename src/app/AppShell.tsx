@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { Suspense, useState, type ReactNode } from 'react';
 import { NavLink, Route, Routes } from 'react-router';
 import { useRegistry } from '@core/features/RegistryContext';
 
@@ -7,7 +7,7 @@ import { QuickAdd } from './QuickAdd';
 const STORAGE_KEY = 'planner.sidebarCollapsed';
 
 export function AppShell({ footer }: { footer?: ReactNode }) {
-  const { pages } = useRegistry();
+  const { pages, sidebar } = useRegistry();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(STORAGE_KEY) === 'true');
 
   const toggle = () => {
@@ -38,15 +38,22 @@ export function AppShell({ footer }: { footer?: ReactNode }) {
             </NavLink>
           ))}
         </nav>
+        <Suspense fallback={null}>
+          {sidebar.map((Status, index) => (
+            <Status key={index} />
+          ))}
+        </Suspense>
         {footer}
       </aside>
       <main className="content">
-        <Routes>
-          {pages.map(({ path, component: PageComponent }) => (
-            <Route key={path} path={path} element={<PageComponent />} />
-          ))}
-          <Route path="*" element={<h1>Page not found</h1>} />
-        </Routes>
+        <Suspense fallback={<p>Loading…</p>}>
+          <Routes>
+            {pages.map(({ path, component: PageComponent }) => (
+              <Route key={path} path={path} element={<PageComponent />} />
+            ))}
+            <Route path="*" element={<h1>Page not found</h1>} />
+          </Routes>
+        </Suspense>
       </main>
     </div>
   );

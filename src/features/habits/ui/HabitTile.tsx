@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { XP } from '@core/activity/activity';
 import { Plant } from '@shared/Plant';
 import type { Entry, Habit } from '../domain/habit';
 import type { Streak } from '../domain/streak';
@@ -91,6 +92,11 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
         )}
         {note && <span className="tile__note">{note}</span>}
       </div>
+      {celebrate && done && (
+        <span className="tile__xp" aria-hidden="true">
+          +{XP.habit} XP
+        </span>
+      )}
       <Plant seed={habit.id} colour={habit.colour} bloomed={done} className="tile__plant" />
     </li>
   );
