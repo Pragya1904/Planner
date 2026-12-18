@@ -3,6 +3,8 @@ import { publishProgress } from '@core/progress/progressStore';
 import { Dialog } from '@shared/Dialog';
 import type { Habit } from '../domain/habit';
 import { isFinished } from '../domain/repeat';
+import { streakOf } from '../domain/streak';
+import { doneDays } from '../services/habitService';
 import { describeHabit, isDue } from '../services/summary';
 import { HabitForm } from './HabitForm';
 import { HabitTile } from './HabitTile';
@@ -84,6 +86,7 @@ export default function HabitsCard() {
             habit={habit}
             entry={todayLog.entries[habit.id]}
             note={describeHabit(habit, days, today)}
+            streak={streakOf(habit, doneDays(days, habit.id), today)}
             onLog={(amount) => log(habit, amount)}
             onEdit={() => setEditing(habit)}
           />
