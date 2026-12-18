@@ -347,35 +347,87 @@ button.danger {
   gap: 0.35rem;
 }
 
-.tile__ring {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-
+/* The whole tile is the checkbox. */
 input.tile__check {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 0;
-  border-radius: 50%;
-  border: 3px solid color-mix(in srgb, var(--deep) 45%, white);
+  opacity: 0;
   cursor: pointer;
 }
 
-input.tile__check:checked,
-.todo input[type='checkbox']:checked {
-  background: var(--deep, var(--berry-strong))
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
-    center / 70% no-repeat;
-  border-color: var(--deep, var(--berry-strong));
+.tile:has(.tile__check:focus-visible) {
+  outline: 2px solid var(--terracotta-text);
+  outline-offset: -2px;
 }
 
-.tile__emoji {
-  font-size: 1.15rem;
+.tile__add,
+.tile__edit,
+.tile__note input {
+  z-index: 2;
+}
+
+.tile__add,
+.tile__note input {
+  position: relative;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring__track {
+  stroke: color-mix(in srgb, var(--deep) 28%, white);
+}
+
+.ring__value {
+  stroke: var(--deep);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.ring circle.ring__fill {
+  fill: var(--deep);
+  stroke: none;
+}
+
+.ring__tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ring__emoji {
+  font-size: 1rem;
+}
+
+.todo input[type='checkbox']:checked {
+  background: var(--berry-strong)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 70% no-repeat;
+  border-color: var(--berry-strong);
 }
 
 .tile__streak {

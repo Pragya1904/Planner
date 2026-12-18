@@ -3,6 +3,7 @@ import { XP } from '@core/activity/activity';
 import { Plant } from '@shared/Plant';
 import type { Entry, Habit } from '../domain/habit';
 import type { Streak } from '../domain/streak';
+import { HabitRing } from './HabitRing';
 import { useTimer } from './useTimer';
 
 interface Props {
@@ -41,22 +42,18 @@ export function HabitTile({ habit, entry, note, streak, onLog, onEdit }: Props) 
       style={{ '--level': level } as CSSProperties}
     >
       {measured && <span className="tile__liquid" aria-hidden="true" />}
+      <input
+        type="checkbox"
+        className="tile__check"
+        checked={done}
+        aria-label={`${habit.title} done`}
+        onChange={() => {
+          timer.stop();
+          log(done ? 0 : habit.target);
+        }}
+      />
       <div className="tile__top">
-        <span className="tile__ring">
-          <input
-            type="checkbox"
-            className="tile__check"
-            checked={done}
-            aria-label={`${habit.title} done`}
-            onChange={() => {
-              timer.stop();
-              log(done ? 0 : habit.target);
-            }}
-          />
-          <span className="tile__emoji" aria-hidden="true">
-            {habit.emoji}
-          </span>
-        </span>
+        <HabitRing level={done ? 1 : level} emoji={habit.emoji} />
         <span
           className="tile__streak"
           title={`${streak.length} ${streak.unit} streak`}
