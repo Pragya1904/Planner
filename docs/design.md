@@ -25,4 +25,4 @@ A new habit gets one at random, choosing among the least used so colours stay va
 ## Style
 - Serif headings, clean sans-serif body text, rounded cards, soft shadows, generous spacing.
 - Flat illustrated scenery; gentle motion that respects reduced-motion settings.
-- Text on any colour must meet WCAG AA contrast.
+- Text on any colour must meet WCAG AA contrast; accent-coloured text uses the darker `#8F5232`.
