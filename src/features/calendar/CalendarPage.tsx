@@ -7,6 +7,8 @@ import { LoadState } from '@shared/LoadState';
 import { useMediaQuery } from '@shared/useMediaQuery';
 import { EventDialog, type EventTarget } from './EventDialog';
 import { formatDay } from './format';
+import CalendarsDialog from './subscriptions/CalendarsDialog';
+import { useSubscriptions } from './subscriptions/useSubscriptions';
 import { WeekGrid } from './WeekGrid';
 import './calendar.css';
 
@@ -21,6 +23,9 @@ export default function CalendarPage() {
   const first = single ? anchor : startOfWeek(anchor);
   const days = Array.from({ length: single ? 1 : 7 }, (_, index) => addDays(first, index));
   const agenda = useAgenda(days);
+  const [managing, setManaging] = useState(false);
+  const { calendars, feeds } = useSubscriptions();
+  const broken = calendars.filter((item) => !item.hidden && feeds.get(item.id)?.problem);
 
   const last = days.at(-1)!;
   const short = { day: 'numeric', month: 'short' } as const;
@@ -45,6 +50,7 @@ export default function CalendarPage() {
             <span aria-hidden="true">›</span>
             <span className="visually-hidden">Next {unit}</span>
           </button>
+          <button onClick={() => setManaging(true)}>Calendars</button>
           <button
             className="primary"
             onClick={() =>
@@ -55,6 +61,11 @@ export default function CalendarPage() {
           </button>
         </div>
       </header>
+      {broken.length > 0 && (
+        <p className="calendar-problem" role="status">
+          Could not update {broken.map((item) => item.name).join(', ')}. Open Calendars for details.
+        </p>
+      )}
 
       {agenda.status !== 'ready' ? (
         <LoadState what="Calendar" failed={agenda.status === 'failed'} onRetry={agenda.retry} />
@@ -73,6 +84,7 @@ export default function CalendarPage() {
         </section>
       )}
       {target && <EventDialog target={target} onClose={() => setTarget(null)} />}
+      {managing && <CalendarsDialog onClose={() => setManaging(false)} />}
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { HashRouter } from 'react-router';
 import { UserContext } from '@core/auth/UserContext';
+import { FeedContext } from '@core/calendar/feed';
 import { DataProvider } from '@core/data/DataContext';
 import { RegistryContext } from '@core/features/RegistryContext';
 import type { Services } from '@core/services';
@@ -17,13 +18,15 @@ export function App({ services }: { services: Services | null }) {
       {(user) => (
         <UserContext value={user}>
           <DataProvider key={user.id} userId={user.id} repositories={services.repositories}>
-            <RegistryContext value={registry}>
-              <HashRouter>
-                <AppShell
-                  footer={<button onClick={() => void services.auth.signOut()}>Sign out</button>}
-                />
-              </HashRouter>
-            </RegistryContext>
+            <FeedContext value={services.fetchFeed}>
+              <RegistryContext value={registry}>
+                <HashRouter>
+                  <AppShell
+                    footer={<button onClick={() => void services.auth.signOut()}>Sign out</button>}
+                  />
+                </HashRouter>
+              </RegistryContext>
+            </FeedContext>
           </DataProvider>
         </UserContext>
       )}

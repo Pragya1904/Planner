@@ -307,3 +307,41 @@ label.block input {
     display: none;
   }
 }
+
+.calendars {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.calendars li {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--deep);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--habit) 35%, white);
+}
+
+.calendars__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.25rem;
+}
+
+.calendars__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.calendars small {
+  flex: 1;
+}
+
+.calendars button {
+  padding: 0.25rem 0.75rem;
+}
+
+.calendar-problem {
+  margin: 0 0 0.75rem;
+}

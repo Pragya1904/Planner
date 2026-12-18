@@ -9,7 +9,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev -- --port 5173 --strictPort',
     url: 'http://localhost:5173/Planner/',
-    env: { VITE_USE_EMULATORS: 'true' },
+    env: { VITE_USE_EMULATORS: 'true', VITE_CALENDAR_RELAY_URL: 'https://relay.test/' },
   },
   projects: [
     { name: 'laptop', use: devices['Desktop Chrome'] },
