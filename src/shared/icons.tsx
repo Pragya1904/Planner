@@ -57,3 +57,9 @@ export const HeartIcon = () => (
     <path d="M12 20s-8-4.500-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.500 12 20 12 20Z" />
   </Icon>
 );
+
+export const CalendarIcon = () => (
+  <Icon>
+    <path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 5h16M8 3v4m8-4v4" />
+  </Icon>
+);

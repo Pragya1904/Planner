@@ -1,0 +1,133 @@
+.calendar-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar-panel {
+  padding: 0.75rem;
+}
+
+.week {
+  display: grid;
+  column-gap: 2px;
+}
+
+.week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.week__number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font:
+    1.25rem 'Instrument Serif',
+    Georgia,
+    serif;
+}
+
+.week__day--today .week__number {
+  background: var(--berry-strong);
+  color: #fff;
+}
+
+.week__untimed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--sand);
+  list-style: none;
+}
+
+.week__hours {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.week__column {
+  position: relative;
+  min-width: 0;
+  background-image: linear-gradient(var(--sand) 1px, transparent 1px);
+  border-left: 1px solid var(--sand);
+  cursor: pointer;
+}
+
+.week__slot {
+  position: absolute;
+  padding: 1px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  overflow: hidden;
+  border: 0;
+  border-left: 3px solid var(--deep);
+  border-radius: 0.5rem;
+  background: var(--habit);
+  text-align: left;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+label.block {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0 0.3rem;
+}
+
+label.block input {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+}
+
+.block--done {
+  opacity: 0.6;
+}
+
+.block--done strong {
+  text-decoration: line-through;
+}
+
+.week__now {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--berry-strong);
+  pointer-events: none;
+}
+
+.week__now::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--berry-strong);
+}
