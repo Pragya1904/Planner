@@ -28,12 +28,15 @@ export interface FeatureModule {
   pages?: Page[];
   widgets?: Widget[];
   quickAdds?: QuickAddForm[];
+  /** A small status shown at the foot of the sidebar. */
+  sidebar?: ComponentType;
 }
 
 export interface FeatureRegistry {
   pages: Page[];
   widgets: Widget[];
   quickAdds: QuickAddForm[];
+  sidebar: ComponentType[];
 }
 
 function assertUnique(kind: string, values: string[]): void {
@@ -63,5 +66,7 @@ export function createRegistry(features: FeatureModule[]): FeatureRegistry {
     widgets.map((widget) => widget.id),
   );
 
-  return { pages, widgets, quickAdds };
+  const sidebar = ordered.flatMap((feature) => feature.sidebar ?? []);
+
+  return { pages, widgets, quickAdds, sidebar };
 }

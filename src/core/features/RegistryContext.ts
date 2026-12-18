@@ -5,6 +5,7 @@ export const RegistryContext = createContext<FeatureRegistry>({
   pages: [],
   widgets: [],
   quickAdds: [],
+  sidebar: [],
 });
 
 export const useRegistry = () => useContext(RegistryContext);

@@ -1,4 +1,5 @@
 import { createRegistry } from '@core/features/registry';
+import { gamificationFeature } from '@features/gamification';
 import { habitsFeature } from '@features/habits';
 import { sceneryFeature } from '@features/scenery';
 import { settingsFeature } from '@features/settings';
@@ -13,5 +14,6 @@ export const registry = createRegistry([
   habitsFeature,
   waterFeature,
   todosFeature,
+  gamificationFeature,
   settingsFeature,
 ]);
