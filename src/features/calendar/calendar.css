@@ -1,4 +1,5 @@
 .calendar-head {
+  margin-bottom: 0.75rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -8,6 +9,10 @@
 
 .calendar-panel {
   padding: 0.75rem;
+}
+
+.week__scroll {
+  overflow-x: auto;
 }
 
 .week {
@@ -53,6 +58,15 @@
   list-style: none;
 }
 
+/* The hours stay in view while the days scroll sideways. */
+.week__corner,
+.week__hours {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
+}
+
 .week__hours {
   display: flex;
   flex-direction: column;
@@ -89,7 +103,27 @@
   text-align: left;
   font-size: 0.75rem;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+}
+
+.block strong,
+.block small {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block strong {
+  white-space: nowrap;
+}
+
+.block--short,
+label.block.block--short {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
 }
 
 label.block {
@@ -261,4 +295,15 @@ label.block input {
   transform: translateX(-50%);
   font-size: 0.7rem;
   white-space: nowrap;
+}
+
+/* In a narrow column a short block has room for its title alone; its position shows the time. */
+.week__slot {
+  container-type: inline-size;
+}
+
+@container (max-width: 11rem) {
+  .block--short small {
+    display: none;
+  }
 }
