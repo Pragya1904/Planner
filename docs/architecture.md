@@ -15,6 +15,7 @@ Firebase Auth and Firestore, Vitest, Testing Library, Firebase Emulator, Playwri
       app/        shell, routing, composition root, feature registry
       core/       auth, events, dates, repository base types
       shared/     reusable UI and theme
+      infrastructure/  Firebase and in-memory adapters
       features/   one folder per feature: domain, services, data, ui, index.ts
     tests/        integration, rules, end-to-end
     docs/
