@@ -44,7 +44,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-      - run: npx --yes firebase-tools@16 emulators:exec --project demo-planner --only firestore "npm run test:emulator"
+      - run: python3 scripts/ci_run.py npx --yes firebase-tools@16 emulators:exec --project demo-planner --only firestore "npm run test:emulator"
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
