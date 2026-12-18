@@ -9,6 +9,11 @@
   --meadow: #7fae7a;
   --night: #35336b;
   --sand: #ebd9c3;
+  --sky: #c9ddf2;
+  --peach: #f6cdba;
+  --lavender: #d6cbef;
+  --sage: #cbe2cc;
+  --blush: #f4cad6;
 
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -169,6 +174,218 @@ button {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+.colour-sky {
+  --habit: var(--sky);
+}
+.colour-peach {
+  --habit: var(--peach);
+}
+.colour-lavender {
+  --habit: var(--lavender);
+}
+.colour-sage {
+  --habit: var(--sage);
+}
+.colour-sand {
+  --habit: var(--sand);
+}
+.colour-blush {
+  --habit: var(--blush);
+}
+
+.card-heading,
+.tile__top,
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.muted,
+.card-heading p {
+  margin: -0.5rem 0 0.75rem;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+
+button.danger {
+  border-color: var(--berry);
+}
+
+.tiles,
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 2px solid var(--habit);
+  background: color-mix(in srgb, var(--habit) 30%, white);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tile--done {
+  background: var(--habit);
+}
+
+.tile__emoji {
+  font-size: 1.75rem;
+}
+
+.tile__edit {
+  padding: 0 0.6rem;
+}
+
+.tile__note {
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.tile__tick,
+.tile__amount {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.tile__amount input {
+  width: 4rem;
+}
+
+.tile__amount button {
+  padding: 0.15rem 0.7rem;
+}
+
+.tile--burst {
+  animation: pop 0.6s ease;
+}
+
+.tile--burst::after {
+  content: '✨';
+  position: absolute;
+  top: 40%;
+  left: 45%;
+  font-size: 2rem;
+  animation: rise 1s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-3rem) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.plain-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog {
+  width: min(28rem, 92vw);
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(59 42 36 / 40%);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.form > label,
+.row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.row,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+fieldset.chips {
+  border: 1px solid var(--sand);
+  border-radius: 0.75rem;
+}
+
+.chips button {
+  padding: 0.25rem 0.5rem;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--sand);
+  border-radius: 0.6rem;
+  background: white;
+  max-width: 100%;
+}
+
+input[type='checkbox'] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--terracotta-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Phones: the sidebar becomes a top bar. */

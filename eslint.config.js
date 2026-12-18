@@ -32,4 +32,6 @@ export default tseslint.config(
       },
     ],
   ),
+  // Tests may use the in-memory adapters directly.
+  { files: ['src/**/*.test.{ts,tsx}'], rules: { 'no-restricted-imports': 'off' } },
 );
