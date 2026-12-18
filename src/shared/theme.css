@@ -388,6 +388,22 @@ input[type='checkbox'] {
   }
 }
 
+button[aria-pressed='true'] {
+  background: var(--sand);
+}
+
+.shell--collapsed .quick-add {
+  padding-inline: 0;
+}
+
+.shell--collapsed .quick-add__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .glass {
   display: block;
   width: 8rem;

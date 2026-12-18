@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { NavLink, Route, Routes } from 'react-router';
 import { useRegistry } from '@core/features/RegistryContext';
 
+import { QuickAdd } from './QuickAdd';
+
 const STORAGE_KEY = 'planner.sidebarCollapsed';
 
 export function AppShell({ footer }: { footer?: ReactNode }) {
@@ -25,6 +27,7 @@ export function AppShell({ footer }: { footer?: ReactNode }) {
           <span aria-hidden="true">{collapsed ? '»' : '«'}</span>
           <span className="visually-hidden">Toggle sidebar</span>
         </button>
+        <QuickAdd />
         <nav aria-label="Main">
           {pages.map((page) => (
             <NavLink key={page.path} to={page.path} end className="nav-link" title={page.label}>
