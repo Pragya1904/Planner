@@ -1,0 +1,52 @@
+.faces {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.faces label {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  cursor: pointer;
+  filter: grayscale(0.6);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.faces label:has(input:checked) {
+  background: var(--peach);
+  filter: none;
+  transform: scale(1.15);
+}
+
+.faces label:has(input:focus-visible) {
+  outline: 2px solid var(--terracotta-text);
+}
+
+.energy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.energy input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--terracotta);
+}
+
+.energy output {
+  width: 2.5rem;
+  text-align: right;
+}
