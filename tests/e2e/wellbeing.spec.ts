@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { horizontalOverflow, resetEmulators, signInAllowed } from './support';
+import { expectStored, horizontalOverflow, resetEmulators, signInAllowed } from './support';
 
 test.beforeEach(async ({ request }) => resetEmulators(request));
 
@@ -10,7 +10,7 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
   page,
   request,
 }) => {
-  await signInAllowed(page, request);
+  const userId = await signInAllowed(page, request);
 
   await page.getByLabel('Hours slept').fill('8');
   await page.getByTitle('Good', { exact: true }).click();
@@ -45,6 +45,7 @@ test('sleep, mood, steps, journal and meals are saved and survive a reload', asy
   await expect(page.getByText('+20 XP')).toBeVisible();
   await noOverflow(page);
 
+  await expectStored(request, userId, 'meals');
   await page.reload();
   await expect(page.getByRole('listitem').filter({ hasText: 'Porridge' })).toBeVisible();
   await expect(page.getByLabel('Steps on that day')).toHaveValue('10500');
